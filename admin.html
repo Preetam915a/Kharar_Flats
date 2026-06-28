@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kharar Tikana — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF6EF; --paper-raised:#fff;
+  --ink:#22264D; --ink-soft:#4A4E78; --ink-faint:#8689A8;
+  --marigold:#E8A33D; --marigold-deep:#C97F1E;
+  --line:#D8D2C4; --line-dash:#CFC8B8;
+  --green:#25D366; --green-deep:#1DA851;
+  --danger:#C0463C; --danger-bg:#FDF0EF;
+  --shadow:0 1px 0 rgba(34,38,77,.04),0 6px 16px rgba(34,38,77,.10);
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--paper);background-image:radial-gradient(circle at 1px 1px,rgba(34,38,77,.05) 1px,transparent 0);background-size:22px 22px;color:var(--ink);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;min-height:100vh;}
+h1,h2,h3,.serif{font-family:'Fraunces',serif;font-weight:600;letter-spacing:-.01em;}
+.mono{font-family:'JetBrains Mono',monospace;}
+a{color:inherit;text-decoration:none;}
+button,input,select,textarea{font-family:inherit;}
+img{display:block;max-width:100%;}
+
+/* ===== UTIL ===== */
+.hide{display:none!important;}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px;}
+
+/* ===== BUTTONS ===== */
+.btn{border:none;cursor:pointer;border-radius:10px;padding:10px 18px;font-weight:600;font-size:.9rem;display:inline-flex;align-items:center;gap:7px;transition:transform .12s,box-shadow .12s,background .12s;}
+.btn:active{transform:scale(.97);}
+.btn-primary{background:var(--ink);color:var(--paper);}
+.btn-primary:hover{background:#2D3163;}
+.btn-danger{background:var(--danger);color:#fff;}
+.btn-danger:hover{background:#a33830;}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);}
+.btn-ghost:hover{border-color:var(--ink);}
+.btn-marigold{background:var(--marigold);color:var(--ink);}
+.btn-marigold:hover{background:var(--marigold-deep);color:#fff;}
+.btn-green{background:var(--green);color:#fff;}
+.btn-green:hover{background:var(--green-deep);}
+.btn-sm{padding:7px 12px;font-size:.82rem;}
+.btn-block{width:100%;justify-content:center;}
+
+/* ===== FIELD ===== */
+.field{margin-bottom:14px;}
+.field label{display:block;font-size:.8rem;font-weight:600;color:var(--ink-soft);margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em;}
+.field input,.field select,.field textarea{width:100%;padding:11px 13px;border-radius:9px;border:1.5px solid var(--line);background:var(--paper);font-size:.93rem;color:var(--ink);}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--marigold-deep);outline:none;}
+.field textarea{resize:vertical;min-height:80px;}
+.field-error{color:var(--danger);font-size:.75rem;margin-top:4px;display:none;}
+.field.has-error input,.field.has-error select,.field.has-error textarea{border-color:var(--danger);}
+.field.has-error .field-error{display:block;}
+.field-hint{font-size:.76rem;color:var(--ink-faint);margin-top:4px;}
+
+/* ===== LOGIN SCREEN ===== */
+#loginScreen{
+  position:fixed;inset:0;z-index:200;
+  background:var(--paper);background-image:radial-gradient(circle at 1px 1px,rgba(34,38,77,.05) 1px,transparent 0);background-size:22px 22px;
+  display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.login-card{
+  background:var(--paper-raised);border-radius:20px;
+  max-width:420px;width:100%;
+  box-shadow:0 24px 60px rgba(20,22,50,.2);
+  border:1px solid var(--line);
+  overflow:hidden;
+}
+.login-head{
+  background:var(--ink);padding:28px;
+  text-align:center;
+}
+.login-head .brand-mark{
+  width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,.1);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Fraunces',serif;font-weight:700;font-size:22px;color:var(--marigold);
+  margin:0 auto 14px;
+}
+.login-head h1{color:#fff;font-size:1.3rem;}
+.login-head p{color:rgba(250,246,239,.6);font-size:.85rem;margin-top:6px;}
+.login-body{padding:28px;}
+.login-footer{padding:0 28px 24px;text-align:center;font-size:.78rem;color:var(--ink-faint);}
+
+/* ===== TOP BAR ===== */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:rgba(250,246,239,.92);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-mark{
+  width:34px;height:34px;border-radius:8px;background:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--marigold);font-family:'Fraunces',serif;font-weight:700;font-size:17px;
+}
+.brand-name{font-family:'Fraunces',serif;font-weight:700;font-size:1.1rem;}
+.brand-name span{color:var(--marigold-deep);}
+.admin-badge{
+  font-family:'JetBrains Mono',monospace;font-size:.68rem;font-weight:600;
+  background:rgba(232,163,61,.18);color:var(--marigold-deep);
+  padding:3px 8px;border-radius:999px;letter-spacing:.05em;text-transform:uppercase;
+}
+.topbar-right{display:flex;align-items:center;gap:10px;}
+
+/* ===== TABS ===== */
+.tabs{border-bottom:1px solid var(--line);background:var(--paper-raised);}
+.tabs-inner{display:flex;gap:0;padding:0 20px;max-width:1100px;margin:0 auto;}
+.tab-btn{
+  padding:14px 18px;font-size:.88rem;font-weight:600;color:var(--ink-soft);
+  background:none;border:none;cursor:pointer;border-bottom:2.5px solid transparent;
+  transition:color .15s,border-color .15s;white-space:nowrap;
+}
+.tab-btn:hover{color:var(--ink);}
+.tab-btn.active{color:var(--marigold-deep);border-color:var(--marigold-deep);}
+@media(max-width:600px){.tab-btn{padding:12px 12px;font-size:.8rem;}}
+
+/* ===== PANES ===== */
+.pane{display:none;padding:28px 0 60px;}
+.pane.active{display:block;}
+
+/* ===== STATS ROW ===== */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px;}
+@media(max-width:720px){.stats-row{grid-template-columns:1fr 1fr;}}
+.stat-card{
+  background:var(--paper-raised);border:1px solid var(--line);
+  border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);
+}
+.stat-card .num{font-family:'Fraunces',serif;font-weight:700;font-size:1.9rem;color:var(--ink);}
+.stat-card .lbl{font-size:.76rem;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;margin-top:2px;}
+
+/* ===== FLAT LIST ===== */
+.flat-list{display:flex;flex-direction:column;gap:14px;}
+.flat-row{
+  background:var(--paper-raised);border:1.5px solid var(--line);
+  border-radius:var(--radius);padding:18px 20px;
+  display:flex;align-items:center;gap:16px;
+  box-shadow:var(--shadow);
+}
+.flat-row.rented{opacity:.55;border-style:dashed;}
+.flat-row-thumb{
+  width:72px;height:56px;border-radius:8px;object-fit:cover;
+  background:var(--line);flex-shrink:0;
+}
+.flat-row-thumb-empty{
+  width:72px;height:56px;border-radius:8px;background:var(--line);
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;color:var(--ink-faint);
+}
+.flat-row-info{flex:1;min-width:0;}
+.flat-row-info h3{font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.flat-row-info .meta{font-size:.8rem;color:var(--ink-faint);margin-top:2px;}
+.flat-row-rent{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:1rem;color:var(--marigold-deep);white-space:nowrap;}
+.flat-row-actions{display:flex;gap:8px;flex-shrink:0;flex-wrap:wrap;}
+.avail-badge{
+  font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px;
+  font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.05em;
+}
+.avail-badge.yes{background:rgba(37,211,102,.14);color:var(--green-deep);}
+.avail-badge.no{background:var(--danger-bg);color:var(--danger);}
+@media(max-width:600px){
+  .flat-row{flex-wrap:wrap;}
+  .flat-row-actions{width:100%;}
+}
+
+/* ===== ADD / EDIT FORM ===== */
+.form-card{
+  background:var(--paper-raised);border:1px solid var(--line);
+  border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);
+  margin-bottom:28px;
+}
+.form-card h2{font-size:1.2rem;margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid var(--line);}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;}
+.form-grid .span2{grid-column:1/-1;}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr;}.form-grid .span2{grid-column:1;}}
+
+/* photo / video url rows */
+.media-list{display:flex;flex-direction:column;gap:8px;margin-bottom:8px;}
+.media-row{display:flex;gap:8px;align-items:center;}
+.media-row input{flex:1;}
+.media-preview{
+  width:48px;height:36px;border-radius:6px;object-fit:cover;
+  background:var(--line);flex-shrink:0;border:1px solid var(--line);
+}
+
+/* features tag list */
+.features-list{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+.feature-tag{
+  display:flex;align-items:center;gap:6px;
+  background:var(--paper);border:1px solid var(--line);
+  border-radius:999px;padding:5px 12px;font-size:.82rem;
+}
+.feature-tag button{border:none;background:none;cursor:pointer;color:var(--danger);font-size:.9rem;padding:0;line-height:1;}
+.feature-add-row{display:flex;gap:8px;}
+.feature-add-row input{flex:1;}
+
+/* ===== TABLE (visitors / inquiries) ===== */
+.table-wrap{overflow-x:auto;background:var(--paper-raised);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);}
+table{width:100%;border-collapse:collapse;}
+thead{background:var(--ink);}
+th{color:var(--paper);font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;padding:12px 16px;text-align:left;font-weight:600;}
+td{padding:12px 16px;font-size:.86rem;border-bottom:1px solid var(--line);vertical-align:top;}
+tr:last-child td{border-bottom:none;}
+tr:nth-child(even) td{background:rgba(34,38,77,.02);}
+.table-empty{text-align:center;padding:40px;color:var(--ink-faint);}
+
+/* ===== SETTINGS ===== */
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+@media(max-width:720px){.settings-grid{grid-template-columns:1fr;}}
+.settings-card{background:var(--paper-raised);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);}
+.settings-card h3{font-size:1rem;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line);}
+
+/* ===== TOAST ===== */
+.toast{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:#fff;padding:12px 22px;border-radius:10px;
+  font-size:.86rem;box-shadow:0 10px 30px rgba(0,0,0,.25);
+  opacity:0;transition:opacity .25s,transform .25s;z-index:300;pointer-events:none;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.toast.success{background:#1a7a3c;}
+.toast.error{background:var(--danger);}
+
+/* ===== MODAL ===== */
+.modal-overlay{
+  position:fixed;inset:0;z-index:150;background:rgba(34,38,77,.55);
+  display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.modal-box{
+  background:var(--paper-raised);border-radius:18px;max-width:480px;width:100%;
+  box-shadow:0 24px 60px rgba(20,22,50,.3);border:1px solid var(--line);
+  overflow:hidden;
+}
+.modal-head{background:var(--ink);padding:22px 24px;color:#fff;}
+.modal-head h3{font-size:1.1rem;color:#fff;}
+.modal-head p{font-size:.83rem;color:rgba(250,246,239,.6);margin-top:5px;}
+.modal-body{padding:24px;}
+.modal-foot{display:flex;gap:10px;justify-content:flex-end;padding:0 24px 24px;}
+
+/* ===== SECTION HEADER ===== */
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px;}
+.section-header h2{font-size:1.3rem;}
+
+/* recovery mode banner */
+.recovery-banner{
+  background:rgba(232,163,61,.15);border:1px solid var(--marigold);
+  border-radius:10px;padding:12px 16px;font-size:.85rem;color:var(--ink);
+  margin-bottom:20px;display:flex;align-items:center;gap:10px;
+}
+</style>
+</head>
+<body>
+
+<!-- ===== LOGIN SCREEN ===== -->
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="login-head">
+      <div class="brand-mark">K</div>
+      <h1>Admin Panel</h1>
+      <p>Kharar Tikana — owner access only</p>
+    </div>
+    <div class="login-body" id="loginBody">
+      <div id="loginForm">
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="loginPwd" placeholder="Enter your password" autocomplete="current-password">
+          <div class="field-error" id="loginErr">Incorrect password. Try again.</div>
+        </div>
+        <button class="btn btn-primary btn-block" onclick="doLogin()">Sign in</button>
+        <div style="text-align:center;margin-top:14px;">
+          <button class="btn btn-ghost btn-sm" onclick="showRecovery()">Forgot password?</button>
+        </div>
+      </div>
+
+      <!-- Recovery: step 1 - enter phone -->
+      <div id="recoveryStep1" class="hide">
+        <p style="font-size:.88rem;color:var(--ink-soft);margin-bottom:16px;">Enter your recovery phone number. If it matches, you'll see a reset option.</p>
+        <div class="field">
+          <label>Recovery phone number</label>
+          <input type="tel" id="recoveryPhone" placeholder="10-digit number" inputmode="numeric">
+          <div class="field-error" id="recoveryPhoneErr">Phone number doesn't match.</div>
+        </div>
+        <button class="btn btn-marigold btn-block" onclick="doRecoveryCheck()">Verify phone</button>
+        <div style="text-align:center;margin-top:12px;">
+          <button class="btn btn-ghost btn-sm" onclick="showLogin()">Back to login</button>
+        </div>
+      </div>
+
+      <!-- Recovery: step 2 - set new password -->
+      <div id="recoveryStep2" class="hide">
+        <div class="recovery-banner">🔓 Phone verified. Set a new password below.</div>
+        <div class="field">
+          <label>New password</label>
+          <input type="password" id="newPwd1" placeholder="New password">
+        </div>
+        <div class="field">
+          <label>Confirm new password</label>
+          <input type="password" id="newPwd2" placeholder="Repeat password">
+          <div class="field-error" id="newPwdErr">Passwords don't match.</div>
+        </div>
+        <button class="btn btn-marigold btn-block" onclick="doResetPassword()">Set new password</button>
+      </div>
+    </div>
+    <div class="login-footer">Only you can access this page.</div>
+  </div>
+</div>
+
+<!-- ===== APP (hidden until logged in) ===== -->
+<div id="app" class="hide">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">K</div>
+        <div>
+          <div class="brand-name">Kharar <span>Tikana</span></div>
+        </div>
+        <span class="admin-badge">Admin</span>
+      </div>
+      <div class="topbar-right">
+        <a href="index.html" target="_blank" class="btn btn-ghost btn-sm">🌐 View live site</a>
+        <button class="btn btn-ghost btn-sm" onclick="doLogout()">Sign out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <div class="tabs-inner">
+      <button class="tab-btn active" onclick="switchTab('dashboard')">📊 Dashboard</button>
+      <button class="tab-btn" onclick="switchTab('flats')">🏠 Flats</button>
+      <button class="tab-btn" onclick="switchTab('visitors')">👥 Visitors</button>
+      <button class="tab-btn" onclick="switchTab('inquiries')">💬 Inquiries</button>
+      <button class="tab-btn" onclick="switchTab('settings')">⚙️ Settings</button>
+    </div>
+  </div>
+
+  <!-- ===== DASHBOARD PANE ===== -->
+  <div class="pane active wrap" id="pane-dashboard">
+    <div class="stats-row" style="margin-top:28px;">
+      <div class="stat-card">
+        <div class="num" id="s-total">0</div>
+        <div class="lbl">Total flats</div>
+      </div>
+      <div class="stat-card">
+        <div class="num" id="s-avail">0</div>
+        <div class="lbl">Available now</div>
+      </div>
+      <div class="stat-card">
+        <div class="num" id="s-visitors">0</div>
+        <div class="lbl">Visitors</div>
+      </div>
+      <div class="stat-card">
+        <div class="num" id="s-inquiries">0</div>
+        <div class="lbl">Inquiries</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+      <div class="form-card" style="margin-bottom:0;">
+        <h2>Recent visitors</h2>
+        <div id="dash-visitors"></div>
+      </div>
+      <div class="form-card" style="margin-bottom:0;">
+        <h2>Recent inquiries</h2>
+        <div id="dash-inquiries"></div>
+      </div>
+    </div>
+    <p style="margin-top:20px;font-size:.8rem;color:var(--ink-faint);">💡 Visitor & inquiry data is stored in each visitor's browser (localStorage). You'll see data from your own device here. To collect data centrally from all visitors, connect a Google Form — see Settings.</p>
+  </div>
+
+  <!-- ===== FLATS PANE ===== -->
+  <div class="pane wrap" id="pane-flats">
+
+    <!-- ADD / EDIT FORM -->
+    <div class="form-card" id="flatFormCard">
+      <h2 id="flatFormTitle">Add new flat</h2>
+      <div class="form-grid">
+        <div class="field span2">
+          <label>Listing title</label>
+          <input type="text" id="f-title" placeholder="e.g. 2BHK near Chandigarh University Gate">
+        </div>
+        <div class="field">
+          <label>Area / locality</label>
+          <input type="text" id="f-area" placeholder="e.g. VPO Gharuan">
+        </div>
+        <div class="field">
+          <label>Monthly rent (₹)</label>
+          <input type="number" id="f-rent" placeholder="e.g. 9000" min="0">
+        </div>
+        <div class="field">
+          <label>Flat type</label>
+          <select id="f-type">
+            <option value="">Select type</option>
+            <option>1RK</option>
+            <option>1BHK</option>
+            <option>2BHK</option>
+            <option>3BHK</option>
+            <option>Shared</option>
+            <option>PG</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Furnishing</label>
+          <select id="f-furnishing">
+            <option value="">Select</option>
+            <option>Unfurnished</option>
+            <option>Semi-Furnished</option>
+            <option>Fully Furnished</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Preferred for</label>
+          <select id="f-preferred">
+            <option value="">Select</option>
+            <option>Boys</option>
+            <option>Girls</option>
+            <option>Family</option>
+            <option>Anyone</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Distance note</label>
+          <input type="text" id="f-distance" placeholder="e.g. 5 min walk to CU main gate">
+        </div>
+        <div class="field span2">
+          <label>Description</label>
+          <textarea id="f-description" placeholder="Describe the flat — floor, rooms, kitchen, water supply, parking, etc."></textarea>
+        </div>
+        <div class="field">
+          <label>Owner name</label>
+          <input type="text" id="f-owner-name" placeholder="e.g. Ramesh Sharma">
+        </div>
+        <div class="field">
+          <label>Owner WhatsApp number</label>
+          <input type="text" id="f-owner-phone" placeholder="91XXXXXXXXXX (with country code)">
+          <div class="field-hint">Start with 91, then 10-digit number. Example: 919876543210</div>
+        </div>
+
+        <!-- FEATURES -->
+        <div class="field span2">
+          <label>Flat features</label>
+          <div class="features-list" id="featuresList"></div>
+          <div class="feature-add-row">
+            <input type="text" id="featureInput" placeholder="e.g. 24hr water, WiFi, Geyser, Parking, CCTV…">
+            <button class="btn btn-ghost btn-sm" type="button" onclick="addFeature()">+ Add</button>
+          </div>
+          <div class="field-hint">Type a feature and click Add. Click ✕ on a tag to remove it.</div>
+        </div>
+
+        <!-- PHOTOS -->
+        <div class="field span2">
+          <label>Photo links</label>
+          <div class="media-list" id="photoList"></div>
+          <button class="btn btn-ghost btn-sm" type="button" onclick="addMediaRow('photoList','photo')">+ Add photo link</button>
+          <div class="field-hint">Paste direct image URLs (from Google Photos, imgbb, Cloudinary, etc.)</div>
+        </div>
+
+        <!-- VIDEOS -->
+        <div class="field span2">
+          <label>Video links</label>
+          <div class="media-list" id="videoList"></div>
+          <button class="btn btn-ghost btn-sm" type="button" onclick="addMediaRow('videoList','video')">+ Add video link</button>
+          <div class="field-hint">Paste YouTube, Google Drive, or direct .mp4 links.</div>
+        </div>
+
+        <div class="field span2" style="display:flex;align-items:center;gap:10px;">
+          <label style="margin:0;font-size:.9rem;font-weight:600;text-transform:none;letter-spacing:0;cursor:pointer;">
+            <input type="checkbox" id="f-available" checked style="width:auto;margin-right:6px;">
+            Available for rent (uncheck to mark as rented out)
+          </label>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="saveFlat()">💾 Save flat</button>
+        <button class="btn btn-ghost" onclick="cancelEdit()" id="cancelEditBtn" style="display:none;">Cancel edit</button>
+      </div>
+    </div>
+
+    <!-- FLAT LIST -->
+    <div class="section-header">
+      <h2>All listings</h2>
+      <div style="font-size:.82rem;color:var(--ink-faint);" id="flatCount"></div>
+    </div>
+    <div class="flat-list" id="adminFlatList"></div>
+    <div style="margin-top:24px;padding:16px;background:var(--paper-raised);border:1px solid var(--line);border-radius:var(--radius);font-size:.82rem;color:var(--ink-faint);">
+      ℹ️ <strong>How to publish changes:</strong> After adding or editing flats here, click <strong>"Export flats-data.json"</strong> below, then re-upload that file alongside <code>index.html</code> on your hosting (Netlify / GitHub Pages / Vercel).
+      <br><br>
+      <button class="btn btn-marigold btn-sm" onclick="exportJSON()">⬇️ Export flats-data.json</button>
+    </div>
+  </div>
+
+  <!-- ===== VISITORS PANE ===== -->
+  <div class="pane wrap" id="pane-visitors">
+    <div class="section-header" style="margin-top:4px;">
+      <h2>Visitor sign-ins</h2>
+      <button class="btn btn-ghost btn-sm" onclick="clearVisitors()">🗑 Clear all</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Name</th><th>Phone</th><th>Gmail</th><th>Visited at</th></tr>
+        </thead>
+        <tbody id="visitorsTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===== INQUIRIES PANE ===== -->
+  <div class="pane wrap" id="pane-inquiries">
+    <div class="section-header" style="margin-top:4px;">
+      <h2>Contact form inquiries</h2>
+      <button class="btn btn-ghost btn-sm" onclick="clearInquiries()">🗑 Clear all</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Name</th><th>Phone</th><th>Message</th><th>Sent at</th></tr>
+        </thead>
+        <tbody id="inquiriesTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===== SETTINGS PANE ===== -->
+  <div class="pane wrap" id="pane-settings">
+    <div class="settings-grid" style="margin-top:4px;">
+
+      <!-- Change password -->
+      <div class="settings-card">
+        <h3>🔑 Change password</h3>
+        <div class="field">
+          <label>Current password</label>
+          <input type="password" id="chg-current" placeholder="Current password">
+          <div class="field-error" id="chg-current-err">Incorrect current password.</div>
+        </div>
+        <div class="field">
+          <label>New password</label>
+          <input type="password" id="chg-new1" placeholder="New password">
+        </div>
+        <div class="field">
+          <label>Confirm new password</label>
+          <input type="password" id="chg-new2" placeholder="Repeat new password">
+          <div class="field-error" id="chg-match-err">Passwords don't match.</div>
+        </div>
+        <button class="btn btn-primary btn-block" onclick="changePassword()">Update password</button>
+      </div>
+
+      <!-- Recovery phone -->
+      <div class="settings-card">
+        <h3>📱 Recovery phone number</h3>
+        <p style="font-size:.85rem;color:var(--ink-soft);margin-bottom:16px;">This is the phone number used to recover your password if you forget it.</p>
+        <div class="field">
+          <label>Recovery phone</label>
+          <input type="tel" id="recovery-phone-setting" placeholder="10-digit number" inputmode="numeric">
+        </div>
+        <button class="btn btn-marigold btn-block" onclick="saveRecoveryPhone()">Save phone number</button>
+        <p style="font-size:.76rem;color:var(--ink-faint);margin-top:10px;">Current: <span id="current-recovery-display">—</span></p>
+      </div>
+
+      <!-- Your WhatsApp -->
+      <div class="settings-card">
+        <h3>💬 Your WhatsApp number</h3>
+        <p style="font-size:.85rem;color:var(--ink-soft);margin-bottom:16px;">Used in the "Contact me directly" button on the public site. Update <code>index.html</code> manually if you change this.</p>
+        <div class="field">
+          <label>Your number (with 91)</label>
+          <input type="text" id="site-wa" value="919024134285" readonly style="background:#f0f0f0;cursor:not-allowed;">
+        </div>
+        <p style="font-size:.76rem;color:var(--ink-faint);">To change this, search for <code>919024134285</code> in <code>index.html</code> and replace it.</p>
+      </div>
+
+      <!-- Export / Import -->
+      <div class="settings-card">
+        <h3>📦 Data backup</h3>
+        <p style="font-size:.85rem;color:var(--ink-soft);margin-bottom:16px;">Export your flat listings as JSON, or import a previously exported file.</p>
+        <button class="btn btn-marigold btn-block" onclick="exportJSON()" style="margin-bottom:10px;">⬇️ Export flats-data.json</button>
+        <label class="btn btn-ghost btn-block" style="cursor:pointer;">
+          ⬆️ Import flats-data.json
+          <input type="file" accept=".json" onchange="importJSON(event)" style="display:none;">
+        </label>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /app -->
+
+<!-- DELETE CONFIRM MODAL -->
+<div class="modal-overlay hide" id="deleteModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Delete this flat?</h3>
+      <p>This will remove the listing permanently from your local data. Re-export and re-upload to apply.</p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeDeleteModal()">Cancel</button>
+      <button class="btn btn-danger" onclick="confirmDelete()">Yes, delete</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+//  CONFIG — change these here or via the Settings tab
+// ============================================================
+var ADMIN_PASSWORD_KEY  = 'kt_admin_pwd';
+var RECOVERY_PHONE_KEY  = 'kt_recovery_phone';
+var FLATS_KEY           = 'kt_admin_flats';
+var SESSION_KEY         = 'kt_admin_session';
+
+// Default credentials (only used if nothing is saved in localStorage yet)
+var DEFAULT_PASSWORD    = 'PRTmy@9024';
+var DEFAULT_RECOVERY    = '9024134185';
+
+// ============================================================
+//  HELPERS
+// ============================================================
+function getPassword(){ return localStorage.getItem(ADMIN_PASSWORD_KEY) || DEFAULT_PASSWORD; }
+function getRecoveryPhone(){ return localStorage.getItem(RECOVERY_PHONE_KEY) || DEFAULT_RECOVERY; }
+
+function toast(msg, type){
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (type ? ' ' + type : '');
+  setTimeout(function(){ t.className = 'toast'; }, 2800);
+}
+
+function fmtDate(iso){
+  if(!iso) return '—';
+  var d = new Date(iso);
+  return d.toLocaleDateString('en-IN') + ' ' + d.toLocaleTimeString('en-IN', {hour:'2-digit',minute:'2-digit'});
+}
+
+// ============================================================
+//  AUTH
+// ============================================================
+function doLogin(){
+  var pwd = document.getElementById('loginPwd').value;
+  if(pwd === getPassword()){
+    sessionStorage.setItem(SESSION_KEY, '1');
+    document.getElementById('loginScreen').classList.add('hide');
+    document.getElementById('app').classList.remove('hide');
+    initApp();
+  } else {
+    document.getElementById('loginErr').style.display = 'block';
+  }
+}
+document.getElementById('loginPwd').addEventListener('keydown', function(e){ if(e.key==='Enter') doLogin(); });
+
+function doLogout(){
+  sessionStorage.removeItem(SESSION_KEY);
+  location.reload();
+}
+
+function showRecovery(){
+  document.getElementById('loginForm').classList.add('hide');
+  document.getElementById('recoveryStep1').classList.remove('hide');
+  document.getElementById('recoveryStep2').classList.add('hide');
+}
+function showLogin(){
+  document.getElementById('loginForm').classList.remove('hide');
+  document.getElementById('recoveryStep1').classList.add('hide');
+  document.getElementById('recoveryStep2').classList.add('hide');
+}
+function doRecoveryCheck(){
+  var phone = document.getElementById('recoveryPhone').value.trim().replace(/\s/g,'');
+  var saved = getRecoveryPhone().replace(/\s/g,'');
+  // accept with or without leading 91
+  var matches = phone === saved || phone === '91'+saved || '91'+phone === saved;
+  if(matches){
+    document.getElementById('recoveryStep1').classList.add('hide');
+    document.getElementById('recoveryStep2').classList.remove('hide');
+    document.getElementById('recoveryPhoneErr').style.display = 'none';
+  } else {
+    document.getElementById('recoveryPhoneErr').style.display = 'block';
+  }
+}
+function doResetPassword(){
+  var p1 = document.getElementById('newPwd1').value;
+  var p2 = document.getElementById('newPwd2').value;
+  if(!p1 || p1 !== p2){
+    document.getElementById('newPwdErr').style.display = 'block';
+    return;
+  }
+  localStorage.setItem(ADMIN_PASSWORD_KEY, p1);
+  toast('Password reset! Please sign in.', 'success');
+  showLogin();
+  document.getElementById('newPwd1').value = '';
+  document.getElementById('newPwd2').value = '';
+}
+
+// auto-login if session active
+if(sessionStorage.getItem(SESSION_KEY) === '1'){
+  document.getElementById('loginScreen').classList.add('hide');
+  document.getElementById('app').classList.remove('hide');
+}
+
+// ============================================================
+//  FLATS DATA (stored in localStorage)
+// ============================================================
+var FLATS = [];
+var editingId = null;
+var deleteTargetId = null;
+var flatFeatures = [];
+
+function loadFlats(){
+  try{
+    var stored = localStorage.getItem(FLATS_KEY);
+    if(stored) return JSON.parse(stored);
+  }catch(e){}
+  // seed with the default 4 flats if nothing saved
+  return [
+    {id:1,title:"2BHK near Chandigarh University Gate",area:"VPO Gharuan",rent:9000,type:"2BHK",furnishing:"Semi-Furnished",preferredFor:"Boys",distance:"5 min walk to CU main gate",description:"Spacious 2BHK on first floor, separate kitchen, 24hr water supply, parking available inside gate.",ownerName:"Ramesh Sharma",ownerPhone:"919876543210",photos:["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80","https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&q=80"],videos:[],features:["24hr Water","Parking","Separate Kitchen"],available:true},
+    {id:2,title:"Single Room PG for Girls",area:"Kharar Landran Road",rent:4500,type:"1RK",furnishing:"Fully Furnished",preferredFor:"Girls",distance:"10 min walk to bus stand",description:"Attached washroom, bed, cupboard, wifi included. Female warden on premises, gate closes 9 PM.",ownerName:"Sunita Devi",ownerPhone:"919876512345",photos:["https://images.unsplash.com/photo-1540518614846-7a3f2a48cfaa?w=800&q=80"],videos:[],features:["WiFi","Attached Washroom","Warden","Bed & Cupboard"],available:true},
+    {id:3,title:"3BHK Independent Floor - Family or Group",area:"Sector 125, Kharar",rent:14000,type:"3BHK",furnishing:"Unfurnished",preferredFor:"Family",distance:"15 min to Kharar bus stand",description:"Entire first floor, 3 bedrooms, hall, modular kitchen, 2 balconies, covered parking for 2 bikes.",ownerName:"Gurpreet Singh",ownerPhone:"919876598765",photos:["https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800&q=80","https://images.unsplash.com/photo-1484154218962-a197022b5858?w=800&q=80"],videos:[],features:["Modular Kitchen","2 Balconies","Bike Parking","2 Bathrooms"],available:true},
+    {id:4,title:"Shared Room for Boys - 3 Seater",area:"Near IET Bhaddal",rent:3000,type:"Shared",furnishing:"Fully Furnished",preferredFor:"Boys",distance:"Walking distance to IET Bhaddal",description:"3 beds in one large room, common mess available downstairs, geyser, wifi, daily cleaning.",ownerName:"Mohinder Kumar",ownerPhone:"919815678901",photos:["https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=800&q=80"],videos:[],features:["WiFi","Geyser","Mess Available","Daily Cleaning"],available:true}
+  ];
+}
+
+function saveFlatsToStorage(){
+  localStorage.setItem(FLATS_KEY, JSON.stringify(FLATS));
+}
+
+function nextId(){
+  return FLATS.length ? Math.max.apply(null, FLATS.map(function(f){return f.id;})) + 1 : 1;
+}
+
+// ============================================================
+//  TABS
+// ============================================================
+function switchTab(name){
+  document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.querySelectorAll('.pane').forEach(function(p){ p.classList.remove('active'); });
+  event.currentTarget.classList.add('active');
+  document.getElementById('pane-'+name).classList.add('active');
+  if(name==='flats') renderAdminFlats();
+  if(name==='visitors') renderVisitors();
+  if(name==='inquiries') renderInquiries();
+  if(name==='settings') renderSettings();
+  if(name==='dashboard') renderDashboard();
+}
+
+// ============================================================
+//  INIT
+// ============================================================
+function initApp(){
+  FLATS = loadFlats();
+  renderDashboard();
+  renderAdminFlats();
+  addMediaRow('photoList','photo');
+  addMediaRow('videoList','video');
+}
+if(sessionStorage.getItem(SESSION_KEY)==='1') initApp();
+
+// ============================================================
+//  DASHBOARD
+// ============================================================
+function renderDashboard(){
+  FLATS = loadFlats();
+  document.getElementById('s-total').textContent = FLATS.length;
+  document.getElementById('s-avail').textContent = FLATS.filter(function(f){return f.available;}).length;
+  var visitors = getVisitors();
+  var inquiries = getInquiries();
+  document.getElementById('s-visitors').textContent = visitors.length;
+  document.getElementById('s-inquiries').textContent = inquiries.length;
+
+  // recent visitors
+  var dv = document.getElementById('dash-visitors');
+  var rv = visitors.slice(-5).reverse();
+  if(!rv.length){ dv.innerHTML = '<p style="font-size:.84rem;color:var(--ink-faint);">No visitors yet.</p>'; }
+  else {
+    dv.innerHTML = rv.map(function(v){
+      return '<div style="padding:10px 0;border-bottom:1px solid var(--line);font-size:.84rem;">'
+        +'<strong>'+esc(v.name)+'</strong> — '+esc(v.phone)
+        +'<div style="color:var(--ink-faint);font-size:.75rem;">'+fmtDate(v.visitedAt)+'</div>'
+        +'</div>';
+    }).join('');
+  }
+
+  // recent inquiries
+  var di = document.getElementById('dash-inquiries');
+  var ri = inquiries.slice(-5).reverse();
+  if(!ri.length){ di.innerHTML = '<p style="font-size:.84rem;color:var(--ink-faint);">No inquiries yet.</p>'; }
+  else {
+    di.innerHTML = ri.map(function(q){
+      return '<div style="padding:10px 0;border-bottom:1px solid var(--line);font-size:.84rem;">'
+        +'<strong>'+esc(q.name)+'</strong> — '+esc(q.phone)
+        +'<div style="color:var(--ink-soft);font-size:.8rem;">'+esc(q.message)+'</div>'
+        +'<div style="color:var(--ink-faint);font-size:.75rem;">'+fmtDate(q.sentAt)+'</div>'
+        +'</div>';
+    }).join('');
+  }
+}
+
+// ============================================================
+//  FLAT LIST RENDER
+// ============================================================
+function renderAdminFlats(){
+  var el = document.getElementById('adminFlatList');
+  document.getElementById('flatCount').textContent = FLATS.length + ' listing' + (FLATS.length===1?'':'s');
+  if(!FLATS.length){
+    el.innerHTML = '<div style="text-align:center;padding:40px;color:var(--ink-faint);">No flats yet — add one above.</div>';
+    return;
+  }
+  el.innerHTML = FLATS.map(function(f){
+    var thumb = (f.photos && f.photos[0]) ? '<img class="flat-row-thumb" src="'+esc(f.photos[0])+'" alt="">' : '<div class="flat-row-thumb-empty">🏠</div>';
+    return '<div class="flat-row'+(f.available?'':' rented')+'" data-id="'+f.id+'">'
+      + thumb
+      + '<div class="flat-row-info"><h3>'+esc(f.title)+'</h3><div class="meta">'+esc(f.area)+' · '+esc(f.type)+' · '+esc(f.furnishing)+'</div></div>'
+      + '<div class="flat-row-rent">₹'+f.rent.toLocaleString('en-IN')+'</div>'
+      + '<span class="avail-badge '+(f.available?'yes':'no')+'">'+(f.available?'Available':'Rented')+'</span>'
+      + '<div class="flat-row-actions">'
+      +   '<button class="btn btn-ghost btn-sm" onclick="editFlat('+f.id+')">✏️ Edit</button>'
+      +   '<button class="btn btn-ghost btn-sm" onclick="toggleAvail('+f.id+')">'+(f.available?'Mark rented':'Mark available')+'</button>'
+      +   '<button class="btn btn-danger btn-sm" onclick="startDelete('+f.id+')">🗑</button>'
+      + '</div>'
+      + '</div>';
+  }).join('');
+}
+
+// ============================================================
+//  FEATURES
+// ============================================================
+function renderFeatures(){
+  var el = document.getElementById('featuresList');
+  el.innerHTML = flatFeatures.map(function(f,i){
+    return '<span class="feature-tag">'+esc(f)+'<button type="button" onclick="removeFeature('+i+')" title="Remove">✕</button></span>';
+  }).join('');
+}
+function addFeature(){
+  var inp = document.getElementById('featureInput');
+  var val = inp.value.trim();
+  if(!val) return;
+  flatFeatures.push(val);
+  inp.value = '';
+  renderFeatures();
+}
+function removeFeature(i){
+  flatFeatures.splice(i,1);
+  renderFeatures();
+}
+document.getElementById('featureInput').addEventListener('keydown',function(e){ if(e.key==='Enter'){e.preventDefault();addFeature();} });
+
+// ============================================================
+//  MEDIA ROWS (photos / videos)
+// ============================================================
+function addMediaRow(listId, type){
+  var list = document.getElementById(listId);
+  var row = document.createElement('div');
+  row.className = 'media-row';
+  var inp = document.createElement('input');
+  inp.type = 'text';
+  inp.placeholder = type==='photo' ? 'https://…image link' : 'https://…video link';
+  inp.addEventListener('input', function(){
+    if(type==='photo'){
+      var img = row.querySelector('.media-preview');
+      if(img) img.src = inp.value;
+    }
+  });
+  var preview = document.createElement('img');
+  preview.className = 'media-preview';
+  preview.src = '';
+  preview.alt = '';
+  preview.onerror = function(){ this.style.display='none'; };
+  preview.onload = function(){ this.style.display='block'; };
+  preview.style.display = 'none';
+  var removeBtn = document.createElement('button');
+  removeBtn.className = 'btn btn-ghost btn-sm';
+  removeBtn.type = 'button';
+  removeBtn.textContent = '✕';
+  removeBtn.onclick = function(){ list.removeChild(row); };
+  if(type==='photo') row.appendChild(preview);
+  row.appendChild(inp);
+  if(type==='photo') row.appendChild(removeBtn);
+  else { var rb2 = document.createElement('button'); rb2.className='btn btn-ghost btn-sm'; rb2.type='button'; rb2.textContent='✕'; rb2.onclick=function(){list.removeChild(row);}; row.appendChild(rb2); }
+  list.appendChild(row);
+}
+
+function getMediaLinks(listId){
+  var inputs = document.querySelectorAll('#'+listId+' .media-row input');
+  var links = [];
+  inputs.forEach(function(inp){ var v=inp.value.trim(); if(v) links.push(v); });
+  return links;
+}
+
+function populateMediaList(listId, type, links){
+  var list = document.getElementById(listId);
+  list.innerHTML = '';
+  (links||[]).forEach(function(link){
+    addMediaRow(listId, type);
+    var rows = list.querySelectorAll('.media-row input');
+    rows[rows.length-1].value = link;
+    if(type==='photo'){
+      var imgs = list.querySelectorAll('.media-preview');
+      var img = imgs[imgs.length-1];
+      img.src = link;
+      img.style.display = 'block';
+    }
+  });
+  if(!links || !links.length) addMediaRow(listId, type);
+}
+
+// ============================================================
+//  ADD / EDIT / SAVE FLAT
+// ============================================================
+function clearForm(){
+  document.getElementById('f-title').value='';
+  document.getElementById('f-area').value='';
+  document.getElementById('f-rent').value='';
+  document.getElementById('f-type').value='';
+  document.getElementById('f-furnishing').value='';
+  document.getElementById('f-preferred').value='';
+  document.getElementById('f-distance').value='';
+  document.getElementById('f-description').value='';
+  document.getElementById('f-owner-name').value='';
+  document.getElementById('f-owner-phone').value='';
+  document.getElementById('f-available').checked=true;
+  flatFeatures=[];
+  renderFeatures();
+  populateMediaList('photoList','photo',[]);
+  populateMediaList('videoList','video',[]);
+  editingId=null;
+  document.getElementById('flatFormTitle').textContent='Add new flat';
+  document.getElementById('cancelEditBtn').style.display='none';
+}
+
+function editFlat(id){
+  var f = FLATS.filter(function(x){return x.id===id;})[0];
+  if(!f) return;
+  editingId = id;
+  document.getElementById('f-title').value=f.title||'';
+  document.getElementById('f-area').value=f.area||'';
+  document.getElementById('f-rent').value=f.rent||'';
+  document.getElementById('f-type').value=f.type||'';
+  document.getElementById('f-furnishing').value=f.furnishing||'';
+  document.getElementById('f-preferred').value=f.preferredFor||'';
+  document.getElementById('f-distance').value=f.distance||'';
+  document.getElementById('f-description').value=f.description||'';
+  document.getElementById('f-owner-name').value=f.ownerName||'';
+  document.getElementById('f-owner-phone').value=f.ownerPhone||'';
+  document.getElementById('f-available').checked=!!f.available;
+  flatFeatures=(f.features||[]).slice();
+  renderFeatures();
+  populateMediaList('photoList','photo',f.photos||[]);
+  populateMediaList('videoList','video',f.videos||[]);
+  document.getElementById('flatFormTitle').textContent='Edit flat';
+  document.getElementById('cancelEditBtn').style.display='inline-flex';
+  document.getElementById('flatFormCard').scrollIntoView({behavior:'smooth'});
+}
+
+function cancelEdit(){
+  clearForm();
+}
+
+function saveFlat(){
+  var title = document.getElementById('f-title').value.trim();
+  var area  = document.getElementById('f-area').value.trim();
+  var rent  = parseInt(document.getElementById('f-rent').value,10);
+  var type  = document.getElementById('f-type').value;
+  var furn  = document.getElementById('f-furnishing').value;
+  var pref  = document.getElementById('f-preferred').value;
+  var dist  = document.getElementById('f-distance').value.trim();
+  var desc  = document.getElementById('f-description').value.trim();
+  var oName = document.getElementById('f-owner-name').value.trim();
+  var oPhone= document.getElementById('f-owner-phone').value.trim();
+  var avail = document.getElementById('f-available').checked;
+
+  if(!title||!area||!rent||!type||!furn||!pref||!oName||!oPhone){
+    toast('Please fill in all required fields.','error'); return;
+  }
+
+  var photos = getMediaLinks('photoList');
+  var videos = getMediaLinks('videoList');
+
+  var flat = {
+    id: editingId || nextId(),
+    title:title, area:area, rent:rent, type:type,
+    furnishing:furn, preferredFor:pref, distance:dist,
+    description:desc, ownerName:oName, ownerPhone:oPhone,
+    photos:photos, videos:videos,
+    features: flatFeatures.slice(),
+    available:avail
+  };
+
+  if(editingId){
+    var idx = FLATS.findIndex(function(f){return f.id===editingId;});
+    if(idx>-1) FLATS[idx]=flat;
+    toast('Flat updated! Export JSON to publish changes.','success');
+  } else {
+    FLATS.push(flat);
+    toast('Flat added! Export JSON to publish changes.','success');
+  }
+  saveFlatsToStorage();
+  clearForm();
+  renderAdminFlats();
+  renderDashboard();
+}
+
+// ============================================================
+//  TOGGLE AVAILABLE / DELETE
+// ============================================================
+function toggleAvail(id){
+  var f = FLATS.filter(function(x){return x.id===id;})[0];
+  if(!f) return;
+  f.available = !f.available;
+  saveFlatsToStorage();
+  renderAdminFlats();
+  renderDashboard();
+  toast((f.available?'Marked as available':'Marked as rented out')+'. Export JSON to publish.','success');
+}
+
+function startDelete(id){
+  deleteTargetId = id;
+  document.getElementById('deleteModal').classList.remove('hide');
+}
+function closeDeleteModal(){
+  document.getElementById('deleteModal').classList.add('hide');
+  deleteTargetId = null;
+}
+function confirmDelete(){
+  FLATS = FLATS.filter(function(f){return f.id!==deleteTargetId;});
+  saveFlatsToStorage();
+  closeDeleteModal();
+  renderAdminFlats();
+  renderDashboard();
+  toast('Flat deleted. Export JSON to publish.','success');
+}
+document.getElementById('deleteModal').addEventListener('click',function(e){
+  if(e.target===this) closeDeleteModal();
+});
+
+// ============================================================
+//  EXPORT JSON
+// ============================================================
+function exportJSON(){
+  // produce clean output matching what index.html expects
+  var out = FLATS.map(function(f){
+    return {
+      id:f.id, title:f.title, area:f.area, rent:f.rent,
+      type:f.type, furnishing:f.furnishing, preferredFor:f.preferredFor,
+      distance:f.distance, description:f.description,
+      ownerName:f.ownerName, ownerPhone:f.ownerPhone,
+      photos:f.photos||[], videos:f.videos||[],
+      features:f.features||[],
+      available:f.available
+    };
+  });
+  var blob = new Blob([JSON.stringify(out,null,2)],{type:'application/json'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'flats-data.json';
+  a.click();
+  toast('flats-data.json downloaded. Upload it to your hosting to go live.','success');
+}
+
+// ============================================================
+//  IMPORT JSON
+// ============================================================
+function importJSON(e){
+  var file = e.target.files[0];
+  if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(ev){
+    try{
+      var data = JSON.parse(ev.target.result);
+      if(!Array.isArray(data)) throw new Error('Not an array');
+      FLATS = data;
+      saveFlatsToStorage();
+      renderAdminFlats();
+      renderDashboard();
+      toast('Imported '+data.length+' flats successfully.','success');
+    }catch(err){
+      toast('Import failed: invalid JSON file.','error');
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+}
+
+// ============================================================
+//  VISITORS
+// ============================================================
+function getVisitors(){
+  try{ return JSON.parse(localStorage.getItem('kt_visitors')||'[]'); }catch(e){ return []; }
+}
+function renderVisitors(){
+  var rows = getVisitors();
+  var tb = document.getElementById('visitorsTable');
+  if(!rows.length){
+    tb.innerHTML='<tr><td colspan="5" class="table-empty">No visitor sign-ins yet.</td></tr>';
+    return;
+  }
+  tb.innerHTML = rows.slice().reverse().map(function(v,i){
+    return '<tr>'
+      +'<td>'+(rows.length-i)+'</td>'
+      +'<td>'+esc(v.name||'—')+'</td>'
+      +'<td><a href="tel:'+esc(v.phone||'')+'" style="color:var(--marigold-deep);">'+esc(v.phone||'—')+'</a></td>'
+      +'<td>'+esc(v.email||'—')+'</td>'
+      +'<td style="white-space:nowrap;color:var(--ink-faint);">'+fmtDate(v.visitedAt)+'</td>'
+      +'</tr>';
+  }).join('');
+}
+function clearVisitors(){
+  if(!confirm('Delete all visitor records?')) return;
+  localStorage.removeItem('kt_visitors');
+  renderVisitors();
+  renderDashboard();
+  toast('Visitor records cleared.');
+}
+
+// ============================================================
+//  INQUIRIES
+// ============================================================
+function getInquiries(){
+  try{ return JSON.parse(localStorage.getItem('kt_inquiries')||'[]'); }catch(e){ return []; }
+}
+function renderInquiries(){
+  var rows = getInquiries();
+  var tb = document.getElementById('inquiriesTable');
+  if(!rows.length){
+    tb.innerHTML='<tr><td colspan="5" class="table-empty">No inquiries yet.</td></tr>';
+    return;
+  }
+  tb.innerHTML = rows.slice().reverse().map(function(q,i){
+    return '<tr>'
+      +'<td>'+(rows.length-i)+'</td>'
+      +'<td>'+esc(q.name||'—')+'</td>'
+      +'<td><a href="tel:'+esc(q.phone||'')+'" style="color:var(--marigold-deep);">'+esc(q.phone||'—')+'</a></td>'
+      +'<td>'+esc(q.message||'—')+'</td>'
+      +'<td style="white-space:nowrap;color:var(--ink-faint);">'+fmtDate(q.sentAt)+'</td>'
+      +'</tr>';
+  }).join('');
+}
+function clearInquiries(){
+  if(!confirm('Delete all inquiry records?')) return;
+  localStorage.removeItem('kt_inquiries');
+  renderInquiries();
+  renderDashboard();
+  toast('Inquiry records cleared.');
+}
+
+// ============================================================
+//  SETTINGS
+// ============================================================
+function renderSettings(){
+  var ph = getRecoveryPhone();
+  document.getElementById('current-recovery-display').textContent = ph || '—';
+}
+
+function changePassword(){
+  var cur  = document.getElementById('chg-current').value;
+  var n1   = document.getElementById('chg-new1').value;
+  var n2   = document.getElementById('chg-new2').value;
+  var eC   = document.getElementById('chg-current-err');
+  var eM   = document.getElementById('chg-match-err');
+  eC.style.display='none'; eM.style.display='none';
+
+  if(cur !== getPassword()){ eC.style.display='block'; return; }
+  if(!n1 || n1!==n2){ eM.style.display='block'; return; }
+  localStorage.setItem(ADMIN_PASSWORD_KEY, n1);
+  document.getElementById('chg-current').value='';
+  document.getElementById('chg-new1').value='';
+  document.getElementById('chg-new2').value='';
+  toast('Password updated successfully!','success');
+}
+
+function saveRecoveryPhone(){
+  var ph = document.getElementById('recovery-phone-setting').value.trim();
+  if(!ph){ toast('Please enter a phone number.','error'); return; }
+  localStorage.setItem(RECOVERY_PHONE_KEY, ph);
+  document.getElementById('current-recovery-display').textContent = ph;
+  document.getElementById('recovery-phone-setting').value='';
+  toast('Recovery phone saved.','success');
+}
+
+// ============================================================
+//  XSS ESCAPE
+// ============================================================
+function esc(str){
+  return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+</script>
+</body>
+</html>

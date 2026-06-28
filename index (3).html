@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kharar Tikana — Find Your Flat Near College</title>
+<meta name="description" content="Verified flats and PGs near Kharar colleges. Browse rent, rooms, and contact owners directly on WhatsApp.">
+<meta property="og:title" content="Kharar Tikana — Find Your Flat Near College">
+<meta property="og:description" content="Hand-checked flats and PGs near Kharar colleges. No brokers, no fake photos — message owners directly on WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200&q=80">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#22264D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2322264D'/%3E%3Ctext x='32' y='44' font-size='32' font-family='Georgia,serif' font-weight='700' fill='%23E8A33D' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #FAF6EF;
+    --paper-raised: #FFFFFF;
+    --ink: #22264D;
+    --ink-soft: #4A4E78;
+    --ink-faint: #8689A8;
+    --marigold: #E8A33D;
+    --marigold-deep: #C97F1E;
+    --line: #D8D2C4;
+    --line-dash: #CFC8B8;
+    --whatsapp: #25D366;
+    --whatsapp-deep: #1DA851;
+    --danger: #C0463C;
+    --shadow-pin: 0 1px 0 rgba(34,38,77,0.04), 0 6px 16px rgba(34,38,77,0.08);
+    --radius: 14px;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--paper);
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(34,38,77,0.05) 1px, transparent 0);
+    background-size: 22px 22px;
+    color: var(--ink);
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+  h1,h2,h3,.display{
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin: 0;
+  }
+  .mono{
+    font-family: 'JetBrains Mono', monospace;
+  }
+  a{ color: inherit; }
+  button{ font-family: inherit; }
+  img{ display:block; max-width:100%; }
+
+  /* ===== focus visibility ===== */
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{
+    outline: 3px solid var(--marigold-deep);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+
+  /* ===== layout shells ===== */
+  .wrap{ max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  .hide{ display:none !important; }
+
+  /* ===== TOP BAR ===== */
+  .topbar{
+    position: sticky; top:0; z-index: 40;
+    background: rgba(250,246,239,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 14px 20px;
+  }
+  .brand{ display:flex; align-items:center; gap:10px; }
+  .brand-mark{
+    width:34px; height:34px; border-radius: 8px;
+    background: var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    color: var(--marigold);
+    font-family:'Fraunces',serif; font-weight:700; font-size:18px;
+    flex-shrink:0;
+  }
+  .brand-text{ font-family:'Fraunces',serif; font-weight:700; font-size:1.15rem; }
+  .brand-text span{ color: var(--marigold-deep); }
+  .topbar-actions{ display:flex; gap:10px; }
+
+  .btn{
+    border:none; cursor:pointer; border-radius: 10px;
+    padding: 10px 16px; font-weight:600; font-size:0.92rem;
+    display:inline-flex; align-items:center; gap:7px;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+  }
+  .btn:active{ transform: scale(0.97); }
+  .btn-primary{ background: var(--ink); color: var(--paper); }
+  .btn-primary:hover{ background:#2D3163; }
+  .btn-ghost{ background: transparent; color: var(--ink); border:1.5px solid var(--line); }
+  .btn-ghost:hover{ border-color: var(--ink); }
+  .btn-marigold{ background: var(--marigold); color: var(--ink); }
+  .btn-marigold:hover{ background: var(--marigold-deep); color: #fff; }
+  .btn-whatsapp{ background: var(--whatsapp); color:#fff; }
+  .btn-whatsapp:hover{ background: var(--whatsapp-deep); }
+  .btn-block{ width:100%; justify-content:center; }
+  .btn-sm{ padding: 8px 12px; font-size: 0.85rem; }
+
+  /* ===== HERO ===== */
+  .hero{
+    padding: 56px 0 36px;
+    text-align:center;
+  }
+  .hero-eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono', monospace; font-size: 0.74rem;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--marigold-deep); background: rgba(232,163,61,0.14);
+    padding: 6px 12px; border-radius: 999px; margin-bottom: 18px;
+  }
+  .hero-eyebrow .dot{ width:6px; height:6px; border-radius:50%; background: var(--marigold-deep); }
+  .hero h1{
+    font-size: clamp(2rem, 5vw, 3.1rem);
+    line-height: 1.08;
+    max-width: 760px; margin: 0 auto;
+  }
+  .hero h1 em{
+    font-style: italic; color: var(--marigold-deep);
+  }
+  .hero p{
+    max-width: 520px; margin: 18px auto 0;
+    color: var(--ink-soft); font-size: 1.05rem;
+  }
+  .hero-stats{
+    display:flex; justify-content:center; gap: 32px;
+    margin-top: 30px; flex-wrap: wrap;
+  }
+  .hero-stat{ text-align:center; }
+  .hero-stat .num{ font-family:'Fraunces',serif; font-weight:700; font-size:1.7rem; color: var(--ink); }
+  .hero-stat .lbl{ font-size: 0.78rem; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.04em; }
+
+  /* ===== GATE (sign-in register) ===== */
+  .gate-overlay{
+    position: fixed; inset:0; z-index: 100;
+    background: rgba(34,38,77,0.55);
+    display:flex; align-items:flex-start; justify-content:center;
+    padding: 28px 16px 40px;
+    overflow-y:auto;
+  }
+  .gate-card{
+    background: var(--paper-raised);
+    max-width: 460px; width:100%;
+    border-radius: 18px;
+    margin-top: 24px;
+    box-shadow: 0 24px 60px rgba(20,22,50,0.35);
+    overflow:hidden;
+    border: 1px solid var(--line);
+  }
+  .gate-head{
+    background: var(--ink);
+    color: var(--paper);
+    padding: 26px 28px 22px;
+    position: relative;
+  }
+  .gate-head::after{
+    content:"";
+    position:absolute; left:0; right:0; bottom:-1px; height:10px;
+    background-image: linear-gradient(135deg, var(--paper-raised) 50%, transparent 50%);
+    background-size: 14px 14px;
+    background-repeat: repeat-x;
+  }
+  .gate-head .tag{
+    font-family:'JetBrains Mono',monospace; font-size:0.7rem;
+    text-transform:uppercase; letter-spacing:0.08em; color: var(--marigold);
+    margin-bottom:8px; display:block;
+  }
+  .gate-head h2{ color:#fff; font-size:1.5rem; }
+  .gate-head p{ color: rgba(250,246,239,0.75); font-size:0.9rem; margin-top:8px; }
+  .gate-body{ padding: 26px 28px 28px; }
+  .field{ margin-bottom: 16px; }
+  .field label{
+    display:block; font-size:0.82rem; font-weight:600;
+    color: var(--ink-soft); margin-bottom: 6px;
+  }
+  .field input{
+    width:100%; padding: 12px 14px; border-radius: 10px;
+    border: 1.5px solid var(--line); background: var(--paper);
+    font-size: 0.96rem; color: var(--ink);
+    font-family: inherit;
+  }
+  .field input:focus{ border-color: var(--marigold-deep); outline:none; }
+  .field-error{ color: var(--danger); font-size: 0.78rem; margin-top:5px; display:none; }
+  .field.has-error input{ border-color: var(--danger); }
+  .field.has-error .field-error{ display:block; }
+  .gate-note{
+    font-size: 0.78rem; color: var(--ink-faint); margin-top: 14px; text-align:center;
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  main{ filter: none; }
+  main[aria-hidden="true"]{ display:none; }
+
+  .section-title-row{
+    display:flex; align-items:baseline; justify-content:space-between;
+    margin-bottom: 18px; flex-wrap: wrap; gap: 10px;
+  }
+  .section-title-row h2{ font-size: 1.5rem; }
+  .section-sub{ color: var(--ink-faint); font-size: 0.9rem; }
+
+  /* ===== FILTER BAR ===== */
+  .filter-bar{
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin: 28px 0 26px;
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    box-shadow: var(--shadow-pin);
+  }
+  .filter-field label{
+    display:block; font-size: 0.72rem; font-weight:600; text-transform:uppercase;
+    letter-spacing:0.04em; color: var(--ink-faint); margin-bottom:5px;
+  }
+  .filter-field select, .filter-field input{
+    width:100%; padding: 9px 10px; border-radius: 8px;
+    border: 1.5px solid var(--line); background: var(--paper);
+    font-family: inherit; font-size: 0.88rem; color: var(--ink);
+  }
+  .filter-field select:focus, .filter-field input:focus{ border-color: var(--marigold-deep); outline:none; }
+  @media (max-width: 720px){
+    .filter-bar{ grid-template-columns: 1fr 1fr; }
+  }
+  .filter-clear-field button{ height: 38px; }
+
+  /* ===== SEARCH ROW ===== */
+  .search-row{
+    display:flex; gap:10px; margin-top: 30px; flex-wrap:wrap;
+  }
+  .search-box{
+    flex:1; min-width:220px; position:relative;
+    background: var(--paper-raised); border:1.5px solid var(--line);
+    border-radius: 12px; display:flex; align-items:center; padding: 0 14px;
+  }
+  .search-box .search-icon{ font-size:0.95rem; color:var(--ink-faint); margin-right:8px; }
+  .search-box input{
+    flex:1; border:none; background:transparent; outline:none;
+    font-family:inherit; font-size:0.92rem; color:var(--ink); padding: 11px 0;
+  }
+  .fav-toggle-btn{ flex-shrink:0; white-space:nowrap; }
+  .fav-toggle-btn[aria-pressed="true"]{ background: rgba(192,70,60,0.1); border-color: var(--danger); color: var(--danger); }
+  .fav-toggle-btn .fav-count{
+    font-family:'JetBrains Mono',monospace; font-size:0.72rem; background: var(--paper);
+    border-radius: 999px; padding: 1px 7px; margin-left:2px;
+  }
+
+  /* ===== QUICK FILTER CHIPS ===== */
+  .chip-row{
+    display:flex; gap:8px; flex-wrap:wrap; margin: 14px 0 0;
+  }
+  .quick-chip{
+    border:1.5px solid var(--line); background: var(--paper-raised); color: var(--ink-soft);
+    border-radius: 999px; padding: 7px 14px; font-size:0.82rem; font-weight:600;
+    cursor:pointer; transition: all 0.12s ease; font-family:inherit;
+  }
+  .quick-chip:hover{ border-color: var(--marigold-deep); color: var(--marigold-deep); }
+  .quick-chip.active{ background: var(--marigold); border-color: var(--marigold); color: var(--ink); }
+
+  /* ===== FAVORITE HEART ===== */
+  .fav-btn{
+    position:absolute; top:10px; left:10px; z-index:3;
+    width:32px; height:32px; border-radius:50%; border:none; cursor:pointer;
+    background: rgba(34,38,77,0.55); color:#fff; font-size:1rem;
+    display:flex; align-items:center; justify-content:center;
+    transition: background 0.12s ease, transform 0.12s ease;
+  }
+  .fav-btn:hover{ transform: scale(1.08); }
+  .fav-btn.is-fav{ background: var(--danger); }
+  .modal-fav-btn{
+    position:absolute; top:12px; left:12px; z-index:3;
+    width:34px; height:34px; border-radius:50%; border:none; cursor:pointer;
+    background: rgba(34,38,77,0.7); color:#fff; font-size:1.05rem;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .modal-fav-btn.is-fav{ background: var(--danger); }
+
+  /* ===== NEW BADGE ===== */
+  .new-badge{
+    position:absolute; top:10px; left:48px; z-index:2;
+    background: var(--marigold); color: var(--ink);
+    font-family:'JetBrains Mono',monospace; font-size:0.68rem; font-weight:700;
+    text-transform:uppercase; letter-spacing:0.03em;
+    padding: 4px 9px; border-radius: 999px;
+  }
+
+  /* ===== SKELETON LOADER ===== */
+  .skel-card{
+    background: var(--paper-raised); border-radius: var(--radius);
+    border: 1.5px dashed var(--line-dash); overflow:hidden;
+  }
+  .skel-photo{ height:180px; background: linear-gradient(100deg, var(--line) 30%, #ece7da 50%, var(--line) 70%); background-size: 200% 100%; animation: skel-shine 1.3s ease-in-out infinite; }
+  .skel-body{ padding: 16px 18px; }
+  .skel-line{ height:12px; border-radius:6px; background: linear-gradient(100deg, var(--line) 30%, #ece7da 50%, var(--line) 70%); background-size:200% 100%; animation: skel-shine 1.3s ease-in-out infinite; margin-bottom:10px; }
+  .skel-line.w60{ width:60%; }
+  .skel-line.w40{ width:40%; height:18px; }
+  @keyframes skel-shine{ 0%{ background-position: 200% 0; } 100%{ background-position: -200% 0; } }
+
+  /* ===== MODAL EXTRA ACTIONS ===== */
+  .modal-maps-link{
+    font-size:0.82rem; color: var(--marigold-deep); font-weight:600;
+    text-decoration: underline; margin-left: 8px; white-space:nowrap;
+  }
+  .modal-share-row{ display:flex; gap:8px; margin-top:10px; }
+
+
+  /* ===== FLAT GRID ===== */
+  .flat-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 22px;
+    margin-bottom: 50px;
+  }
+  .flat-card{
+    background: var(--paper-raised);
+    border-radius: var(--radius);
+    border: 1.5px dashed var(--line-dash);
+    box-shadow: var(--shadow-pin);
+    position: relative;
+    overflow:hidden;
+    display:flex; flex-direction:column;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .flat-card:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(34,38,77,0.14);
+  }
+  .pin-dot{
+    position:absolute; top:10px; right:14px; z-index: 2;
+    width:10px; height:10px; border-radius:50%;
+    background: var(--marigold);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+  }
+  .flat-photo-wrap{
+    position:relative; height: 180px; overflow:hidden;
+    background: var(--line);
+  }
+  .flat-photo-wrap img{ width:100%; height:100%; object-fit:cover; }
+  .flat-tag{
+    position:absolute; bottom:10px; left:10px;
+    background: rgba(34,38,77,0.85); color:#fff;
+    font-size: 0.72rem; font-weight:600;
+    padding: 4px 10px; border-radius: 999px;
+    font-family:'JetBrains Mono',monospace;
+  }
+  .flat-body{ padding: 16px 18px 18px; display:flex; flex-direction:column; flex:1; }
+  .flat-title{ font-size: 1.08rem; margin-bottom: 4px; }
+  .flat-area{ color: var(--ink-faint); font-size: 0.84rem; margin-bottom: 12px; }
+  .flat-rent{
+    font-family:'JetBrains Mono',monospace; font-weight:600; color: var(--marigold-deep);
+    font-size: 1.25rem; margin-bottom: 10px;
+  }
+  .flat-rent span{ font-size: 0.74rem; color: var(--ink-faint); font-weight:500; margin-left:4px; }
+  .flat-meta{
+    display:flex; flex-wrap:wrap; gap:6px; margin-bottom: 12px;
+  }
+  .meta-chip{
+    font-size: 0.74rem; color: var(--ink-soft);
+    background: var(--paper); border: 1px solid var(--line);
+    padding: 3px 9px; border-radius: 999px;
+  }
+  .flat-desc{
+    font-size: 0.85rem; color: var(--ink-soft); margin-bottom: 14px;
+    flex:1;
+  }
+  .flat-foot{ display:flex; gap:8px; margin-top: auto; }
+
+  .empty-state{
+    text-align:center; padding: 60px 20px; color: var(--ink-faint);
+    border: 1.5px dashed var(--line-dash); border-radius: var(--radius);
+    background: rgba(255,255,255,0.4);
+  }
+  .empty-state .display{ font-size:1.2rem; color: var(--ink); margin-bottom:6px; }
+
+  /* ===== FLAT DETAIL MODAL ===== */
+  .modal-overlay{
+    position: fixed; inset:0; z-index: 90;
+    background: rgba(34,38,77,0.55);
+    display:flex; align-items:center; justify-content:center;
+    padding: 20px;
+  }
+  .modal-card{
+    background: var(--paper-raised);
+    max-width: 560px; width:100%;
+    max-height: 88vh; overflow-y:auto;
+    border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(20,22,50,0.35);
+  }
+  .modal-photos{ position:relative; }
+  .modal-photos img{ width:100%; height: 260px; object-fit:cover; }
+  .modal-close{
+    position:absolute; top:12px; right:12px;
+    width:34px; height:34px; border-radius:50%;
+    background: rgba(34,38,77,0.85); color:#fff; border:none;
+    font-size: 1.1rem; cursor:pointer; line-height:1;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .modal-body{ padding: 22px 24px 26px; }
+  .modal-body .flat-rent{ font-size: 1.5rem; }
+  .modal-detail-grid{
+    display:grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    margin: 16px 0; padding: 14px; background: var(--paper);
+    border-radius: 10px; border: 1px solid var(--line);
+  }
+  .modal-detail-grid div{ font-size: 0.85rem; }
+  .modal-detail-grid .k{ color: var(--ink-faint); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.03em; }
+  .modal-detail-grid .v{ font-weight:600; color: var(--ink); }
+  .modal-owner{
+    display:flex; align-items:center; gap:10px; margin: 16px 0;
+    font-size: 0.9rem; color: var(--ink-soft);
+  }
+  .owner-avatar{
+    width:38px; height:38px; border-radius:50%; background: var(--ink);
+    color: var(--marigold); display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-weight:700; flex-shrink:0;
+  }
+
+  /* ===== HOW IT WORKS ===== */
+  .how-section{ padding: 10px 0 50px; }
+  .how-grid{
+    display:grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top:20px;
+  }
+  @media (max-width: 720px){ .how-grid{ grid-template-columns: 1fr; } }
+  .how-card{
+    background: var(--paper-raised); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-pin);
+  }
+  .how-card .step{
+    font-family:'JetBrains Mono',monospace; color: var(--marigold-deep);
+    font-size: 0.78rem; font-weight:600; margin-bottom: 10px;
+  }
+  .how-card h3{ font-size: 1.05rem; margin-bottom: 6px; }
+  .how-card p{ font-size: 0.86rem; color: var(--ink-soft); margin:0; }
+
+  /* ===== CONTACT SECTION ===== */
+  .contact-section{ padding: 10px 0 60px; }
+  .contact-card{
+    background: var(--ink); color: var(--paper);
+    border-radius: 20px; padding: 38px;
+    display:grid; grid-template-columns: 1fr 1fr; gap: 30px;
+  }
+  @media (max-width: 720px){ .contact-card{ grid-template-columns: 1fr; padding: 26px; } }
+  .contact-card h2{ color:#fff; font-size: 1.5rem; margin-bottom: 10px; }
+  .contact-card p{ color: rgba(250,246,239,0.7); font-size: 0.92rem; margin-bottom: 18px; }
+  .contact-form .field label{ color: rgba(250,246,239,0.75); }
+  .contact-form .field input, .contact-form .field textarea{
+    background: rgba(250,246,239,0.08); border: 1.5px solid rgba(250,246,239,0.2);
+    color: #fff; width:100%; padding:11px 13px; border-radius:9px; font-family:inherit; font-size:0.92rem;
+  }
+  .contact-form .field input::placeholder, .contact-form .field textarea::placeholder{ color: rgba(250,246,239,0.4); }
+  .contact-form .field input:focus, .contact-form .field textarea:focus{ border-color: var(--marigold); outline:none; }
+  .contact-form textarea{ resize: vertical; min-height: 80px; }
+  .contact-direct{ display:flex; flex-direction:column; gap:10px; }
+  .contact-direct .btn{ justify-content:flex-start; }
+  .success-msg{
+    background: rgba(37,211,102,0.15); border: 1px solid rgba(37,211,102,0.4);
+    color: #B8F0CB; padding: 12px 14px; border-radius: 10px; font-size: 0.86rem;
+    display:none; margin-top: 10px;
+  }
+
+  /* ===== FOOTER ===== */
+  footer{
+    border-top: 1px solid var(--line);
+    padding: 26px 0 40px; text-align:center;
+    color: var(--ink-faint); font-size: 0.82rem;
+  }
+  footer .brand-text{ font-size: 1rem; margin-bottom:4px; display:block; }
+
+  .visually-hidden{
+    position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0);
+  }
+
+  /* toast for visitor count */
+  .toast{
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--ink); color:#fff; padding: 12px 20px; border-radius: 10px;
+    font-size: 0.86rem; box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    opacity:0; transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 200; pointer-events:none;
+  }
+  .toast.show{ opacity:1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ===================== GATE (lead capture) ===================== -->
+<div class="gate-overlay" id="gateOverlay">
+  <div class="gate-card">
+    <div class="gate-head">
+      <span class="tag">Visitor register</span>
+      <h2>Sign in to see today's flats</h2>
+      <p>Kharar Tikana is run by one person, not an agency. Sign in once so I know who's looking — your details are never shared with owners until you message them yourself.</p>
+    </div>
+    <div class="gate-body">
+      <form id="gateForm" novalidate>
+        <div class="field" id="gateNameField">
+          <label for="gateName">Full name</label>
+          <input type="text" id="gateName" name="name" placeholder="e.g. Simran Kaur" autocomplete="name">
+          <div class="field-error">Please enter your name.</div>
+        </div>
+        <div class="field" id="gatePhoneField">
+          <label for="gatePhone">Phone number</label>
+          <input type="tel" id="gatePhone" name="phone" placeholder="e.g. 9876543210" autocomplete="tel" inputmode="numeric">
+          <div class="field-error">Please enter a valid 10-digit phone number.</div>
+        </div>
+        <div class="field" id="gateEmailField">
+          <label for="gateEmail">Gmail address</label>
+          <input type="email" id="gateEmail" name="email" placeholder="e.g. simran@gmail.com" autocomplete="email">
+          <div class="field-error">Please enter a valid Gmail address.</div>
+        </div>
+        <button type="submit" class="btn btn-marigold btn-block">See available flats →</button>
+      </form>
+      <p class="gate-note">By continuing, you agree to be contacted about flats matching your search.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MAIN SITE ===================== -->
+<main id="mainContent" aria-hidden="true">
+
+  <div class="topbar">
+    <div class="topbar-inner wrap" style="padding-left:0; padding-right:0;">
+      <div class="brand">
+        <div class="brand-mark">K</div>
+        <div class="brand-text">Kharar<span>Tikana</span></div>
+      </div>
+      <div class="topbar-actions">
+        <a href="#browse" class="btn btn-ghost btn-sm">Browse flats</a>
+        <a href="#contact" class="btn btn-primary btn-sm">Contact me</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero wrap">
+    <span class="hero-eyebrow"><span class="dot"></span> Kharar &amp; nearby colleges</span>
+    <h1>Find a flat that's <em>actually</em><br>near your campus.</h1>
+    <p>Every listing here is checked by hand before it goes up — no fake photos, no brokers in between. Message owners straight on WhatsApp.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num" id="statCount">0</div><div class="lbl">Flats listed</div></div>
+      <div class="hero-stat"><div class="num">₹3K–15K</div><div class="lbl">Rent range</div></div>
+      <div class="hero-stat"><div class="num">0</div><div class="lbl">Broker fee</div></div>
+    </div>
+  </header>
+
+  <div class="wrap" id="browse">
+    <div class="search-row">
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">&#128269;</span>
+        <input type="text" id="searchInput" placeholder="Search by area, title, or keyword…" aria-label="Search flats">
+      </div>
+      <button class="btn btn-ghost fav-toggle-btn" id="favToggleBtn" type="button" aria-pressed="false">
+        <span aria-hidden="true">&#9825;</span> Saved <span class="fav-count" id="favCount">0</span>
+      </button>
+    </div>
+
+    <div class="chip-row" id="chipRow">
+      <button class="quick-chip" data-chip="cu" type="button">Near CU Gate</button>
+      <button class="quick-chip" data-chip="bhaddal" type="button">Near IET Bhaddal</button>
+      <button class="quick-chip" data-chip="under5k" type="button">Under ₹5,000</button>
+      <button class="quick-chip" data-chip="girls" type="button">For Girls</button>
+      <button class="quick-chip" data-chip="boys" type="button">For Boys</button>
+    </div>
+
+    <div class="filter-bar">
+      <div class="filter-field">
+        <label for="filterArea">Area</label>
+        <select id="filterArea"><option value="">All areas</option></select>
+      </div>
+      <div class="filter-field">
+        <label for="filterType">Flat type</label>
+        <select id="filterType"><option value="">All types</option></select>
+      </div>
+      <div class="filter-field">
+        <label for="filterFor">Preferred for</label>
+        <select id="filterFor"><option value="">Anyone</option></select>
+      </div>
+      <div class="filter-field">
+        <label for="filterRent">Max rent (₹)</label>
+        <input type="number" id="filterRent" placeholder="e.g. 8000" min="0" step="500">
+      </div>
+      <div class="filter-field">
+        <label for="sortBy">Sort by</label>
+        <select id="sortBy">
+          <option value="newest">Newest first</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+      </div>
+      <div class="filter-field filter-clear-field">
+        <label>&nbsp;</label>
+        <button class="btn btn-ghost btn-block" id="clearFiltersBtn" type="button">Clear filters</button>
+      </div>
+    </div>
+
+    <div class="section-title-row">
+      <h2>Available flats</h2>
+      <span class="section-sub" id="resultCount">Showing all flats</span>
+    </div>
+
+    <div class="flat-grid" id="flatGrid"></div>
+  </div>
+
+  <section class="how-section wrap">
+    <div class="section-title-row">
+      <h2>How this works</h2>
+    </div>
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="step">Step 1</div>
+        <h3>Browse &amp; filter</h3>
+        <p>Search by area, rent, and flat type. Every listing is added by me after visiting or speaking directly with the owner.</p>
+      </div>
+      <div class="how-card">
+        <div class="step">Step 2</div>
+        <h3>Message the owner</h3>
+        <p>Tap "Chat on WhatsApp" on any flat — it opens a message already filled in with the flat name so the owner knows exactly what you're asking about.</p>
+      </div>
+      <div class="how-card">
+        <div class="step">Step 3</div>
+        <h3>Visit &amp; decide</h3>
+        <p>Talk directly with the owner, visit the flat, and finalize on your own terms. I don't take any commission from you or the owner.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section wrap" id="contact">
+    <div class="contact-card">
+      <div>
+        <h2>Can't find what you need?</h2>
+        <p>Tell me your budget, area, and what kind of place you're looking for. I'll personally check for a match and message you back.</p>
+        <div class="contact-direct">
+          <a class="btn btn-whatsapp" href="https://wa.me/919024134285?text=Hi%2C%20I%27m%20looking%20for%20a%20flat%20in%20Kharar." target="_blank" rel="noopener">💬 Message me on WhatsApp directly</a>
+        </div>
+      </div>
+      <div class="contact-form">
+        <form id="contactForm" novalidate>
+          <div class="field" id="cName">
+            <label for="contactName">Name</label>
+            <input type="text" id="contactName" placeholder="Your name">
+            <div class="field-error">Please enter your name.</div>
+          </div>
+          <div class="field" id="cPhone">
+            <label for="contactPhone">Phone</label>
+            <input type="tel" id="contactPhone" placeholder="10-digit number" inputmode="numeric">
+            <div class="field-error">Please enter a valid phone number.</div>
+          </div>
+          <div class="field" id="cMsg">
+            <label for="contactMsg">What are you looking for?</label>
+            <textarea id="contactMsg" placeholder="e.g. 1BHK near Chandigarh University, under ₹7000, for 2 girls"></textarea>
+            <div class="field-error">Please tell me a little about what you need.</div>
+          </div>
+          <button type="submit" class="btn btn-marigold btn-block">Send request</button>
+          <div class="success-msg" id="contactSuccess">Got it — I'll message you on WhatsApp once I find a match.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="brand-text">Kharar Tikana</span>
+    Built for students, by someone who actually checks every flat.
+  </footer>
+</main>
+
+<!-- ===================== FLAT DETAIL MODAL (hidden by default) ===================== -->
+<div class="modal-overlay hide" id="modalOverlay">
+  <div class="modal-card" id="modalCard"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+
+  // ---------- DATA ----------
+  // Owner: edit flats-data.json to add/update/remove flats — no coding needed.
+  // Each flat needs: id, title, area, rent, type, furnishing, preferredFor,
+  // distance, description, ownerName, ownerPhone (with country code, no +),
+  // photos (array of image URLs), available (true/false).
+  var FLATS = [];
+
+  var gateOverlay = document.getElementById('gateOverlay');
+  var mainContent = document.getElementById('mainContent');
+  var flatGrid = document.getElementById('flatGrid');
+  var resultCount = document.getElementById('resultCount');
+  var statCount = document.getElementById('statCount');
+  var toast = document.getElementById('toast');
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(function(){ toast.classList.remove('show'); }, 2600);
+  }
+
+  // ---------- LOAD DATA ----------
+  function showSkeleton(){
+    var card = '<div class="skel-card"><div class="skel-photo"></div><div class="skel-body">'
+      + '<div class="skel-line w40"></div><div class="skel-line w60"></div><div class="skel-line"></div>'
+      + '</div></div>';
+    flatGrid.innerHTML = card + card + card;
+  }
+
+  function loadFlats(){
+    showSkeleton();
+    return fetch('flats-data.json', { cache: 'no-store' })
+      .then(function(res){
+        if(!res.ok) throw new Error('Could not load listings');
+        return res.json();
+      })
+      .catch(function(err){
+        console.error(err);
+        flatGrid.innerHTML = '<div class="empty-state"><div class="display">Listings are loading…</div><p>If this message stays for a while, the flats-data.json file may be missing.</p></div>';
+        return [];
+      });
+  }
+
+  // ---------- RENDER FLAT CARDS ----------
+  function rentLabel(rent){
+    return '₹' + rent.toLocaleString('en-IN');
+  }
+
+  function buildWhatsAppLink(flat){
+    var msg = 'Hi ' + flat.ownerName + ', I saw "' + flat.title + '" (₹' + flat.rent + '/month, ' + flat.area + ') on Kharar Tikana. Is it still available?';
+    return 'https://wa.me/' + flat.ownerPhone + '?text=' + encodeURIComponent(msg);
+  }
+
+  function isNewListing(flat){
+    if(!flat.dateAdded) return false;
+    var added = new Date(flat.dateAdded).getTime();
+    if(isNaN(added)) return false;
+    var sevenDays = 7 * 24 * 60 * 60 * 1000;
+    return (Date.now() - added) < sevenDays;
+  }
+
+  function flatCardHTML(flat){
+    var photo = (flat.photos && flat.photos[0]) ? flat.photos[0] : '';
+    var fav = isFavorite(flat.id);
+    return ''
+      + '<article class="flat-card" data-id="' + flat.id + '">'
+      +   '<span class="pin-dot" aria-hidden="true"></span>'
+      +   '<button class="fav-btn' + (fav ? ' is-fav' : '') + '" data-fav-id="' + flat.id + '" aria-label="Save flat" aria-pressed="' + fav + '">' + (fav ? '&#9829;' : '&#9825;') + '</button>'
+      +   (isNewListing(flat) ? '<span class="new-badge">New</span>' : '')
+      +   '<div class="flat-photo-wrap">'
+      +     (photo ? '<img src="' + photo + '" alt="' + flat.title + '" loading="lazy">' : '')
+      +     '<span class="flat-tag">' + flat.type + '</span>'
+      +   '</div>'
+      +   '<div class="flat-body">'
+      +     '<h3 class="flat-title">' + flat.title + '</h3>'
+      +     '<div class="flat-area">📍 ' + flat.area + '</div>'
+      +     '<div class="flat-rent">' + rentLabel(flat.rent) + '<span>/month</span></div>'
+      +     '<div class="flat-meta">'
+      +       '<span class="meta-chip">' + flat.furnishing + '</span>'
+      +       '<span class="meta-chip">For ' + flat.preferredFor + '</span>'
+      +     '</div>'
+      +     '<p class="flat-desc">' + flat.distance + '</p>'
+      +     '<div class="flat-foot">'
+      +       '<button class="btn btn-ghost btn-sm view-details-btn" data-id="' + flat.id + '" style="flex:1;">View details</button>'
+      +       '<a class="btn btn-whatsapp btn-sm" style="flex:1;" href="' + buildWhatsAppLink(flat) + '" target="_blank" rel="noopener">💬 Chat</a>'
+      +     '</div>'
+      +   '</div>'
+      + '</article>';
+  }
+
+  function renderFlats(list){
+    if(!list.length){
+      flatGrid.innerHTML = '<div class="empty-state"><div class="display">No flats match that search</div><p>Try a higher rent limit or a different area — or message me directly and I\'ll look for you.</p></div>';
+      resultCount.textContent = 'No matches';
+      return;
+    }
+    flatGrid.innerHTML = list.map(flatCardHTML).join('');
+    resultCount.textContent = 'Showing ' + list.length + ' flat' + (list.length === 1 ? '' : 's');
+
+    Array.prototype.forEach.call(flatGrid.querySelectorAll('.view-details-btn'), function(btn){
+      btn.addEventListener('click', function(){
+        openModal(parseInt(btn.getAttribute('data-id'), 10));
+      });
+    });
+
+    Array.prototype.forEach.call(flatGrid.querySelectorAll('.fav-btn'), function(btn){
+      btn.addEventListener('click', function(e){
+        e.stopPropagation();
+        toggleFavorite(parseInt(btn.getAttribute('data-fav-id'), 10));
+      });
+    });
+  }
+
+  // ---------- FAVORITES ----------
+  function getFavorites(){
+    try{ return JSON.parse(localStorage.getItem('kt_favorites') || '[]'); }
+    catch(e){ return []; }
+  }
+  function isFavorite(id){ return getFavorites().indexOf(id) > -1; }
+  function toggleFavorite(id){
+    var favs = getFavorites();
+    var idx = favs.indexOf(id);
+    if(idx > -1){ favs.splice(idx, 1); } else { favs.push(id); }
+    localStorage.setItem('kt_favorites', JSON.stringify(favs));
+    updateFavCount();
+    applyFilters();
+  }
+  function updateFavCount(){
+    var el = document.getElementById('favCount');
+    if(el) el.textContent = getFavorites().length;
+  }
+
+  // ---------- FILTERS ----------
+  var filterArea = document.getElementById('filterArea');
+  var filterType = document.getElementById('filterType');
+  var filterFor = document.getElementById('filterFor');
+  var filterRent = document.getElementById('filterRent');
+  var sortBy = document.getElementById('sortBy');
+  var searchInput = document.getElementById('searchInput');
+  var favToggleBtn = document.getElementById('favToggleBtn');
+  var clearFiltersBtn = document.getElementById('clearFiltersBtn');
+  var chipRow = document.getElementById('chipRow');
+  var showFavOnly = false;
+  var activeChip = null;
+
+  function populateFilterOptions(){
+    var areas = uniqueSorted(FLATS.map(function(f){ return f.area; }));
+    var types = uniqueSorted(FLATS.map(function(f){ return f.type; }));
+    var fors = uniqueSorted(FLATS.map(function(f){ return f.preferredFor; }));
+
+    areas.forEach(function(a){ filterArea.appendChild(opt(a, a)); });
+    types.forEach(function(t){ filterType.appendChild(opt(t, t)); });
+    fors.forEach(function(p){ filterFor.appendChild(opt(p, p)); });
+  }
+
+  function opt(value, label){
+    var o = document.createElement('option');
+    o.value = value; o.textContent = label;
+    return o;
+  }
+
+  function uniqueSorted(arr){
+    var seen = {};
+    var out = [];
+    arr.forEach(function(v){
+      if(v && !seen[v]){ seen[v] = true; out.push(v); }
+    });
+    return out.sort();
+  }
+
+  function matchesChip(f, chip){
+    switch(chip){
+      case 'cu': return /chandigarh university|cu gate|gharuan/i.test(f.area + ' ' + f.distance + ' ' + f.title);
+      case 'bhaddal': return /bhaddal/i.test(f.area + ' ' + f.distance + ' ' + f.title);
+      case 'under5k': return f.rent <= 5000;
+      case 'girls': return f.preferredFor === 'Girls';
+      case 'boys': return f.preferredFor === 'Boys';
+      default: return true;
+    }
+  }
+
+  function applyFilters(){
+    var area = filterArea.value;
+    var type = filterType.value;
+    var pref = filterFor.value;
+    var maxRent = filterRent.value ? parseInt(filterRent.value, 10) : null;
+    var query = (searchInput.value || '').trim().toLowerCase();
+    var favs = getFavorites();
+
+    var filtered = FLATS.filter(function(f){
+      if(!f.available) return false;
+      if(area && f.area !== area) return false;
+      if(type && f.type !== type) return false;
+      if(pref && f.preferredFor !== pref) return false;
+      if(maxRent !== null && f.rent > maxRent) return false;
+      if(activeChip && !matchesChip(f, activeChip)) return false;
+      if(showFavOnly && favs.indexOf(f.id) === -1) return false;
+      if(query){
+        var hay = (f.title + ' ' + f.area + ' ' + f.description + ' ' + f.distance).toLowerCase();
+        if(hay.indexOf(query) === -1) return false;
+      }
+      return true;
+    });
+
+    if(sortBy.value === 'price-asc'){
+      filtered.sort(function(a, b){ return a.rent - b.rent; });
+    } else if(sortBy.value === 'price-desc'){
+      filtered.sort(function(a, b){ return b.rent - a.rent; });
+    } else {
+      filtered.sort(function(a, b){
+        return new Date(b.dateAdded || 0) - new Date(a.dateAdded || 0);
+      });
+    }
+
+    renderFlats(filtered);
+  }
+
+  [filterArea, filterType, filterFor, sortBy].forEach(function(el){
+    el.addEventListener('change', applyFilters);
+  });
+  filterRent.addEventListener('input', debounce(applyFilters, 250));
+  searchInput.addEventListener('input', debounce(applyFilters, 200));
+
+  favToggleBtn.addEventListener('click', function(){
+    showFavOnly = !showFavOnly;
+    favToggleBtn.setAttribute('aria-pressed', showFavOnly);
+    applyFilters();
+  });
+
+  Array.prototype.forEach.call(chipRow.querySelectorAll('.quick-chip'), function(chip){
+    chip.addEventListener('click', function(){
+      var val = chip.getAttribute('data-chip');
+      if(activeChip === val){
+        activeChip = null;
+        chip.classList.remove('active');
+      } else {
+        activeChip = val;
+        Array.prototype.forEach.call(chipRow.querySelectorAll('.quick-chip'), function(c){ c.classList.remove('active'); });
+        chip.classList.add('active');
+      }
+      applyFilters();
+    });
+  });
+
+  clearFiltersBtn.addEventListener('click', function(){
+    filterArea.value = ''; filterType.value = ''; filterFor.value = '';
+    filterRent.value = ''; searchInput.value = ''; sortBy.value = 'newest';
+    activeChip = null; showFavOnly = false;
+    favToggleBtn.setAttribute('aria-pressed', 'false');
+    Array.prototype.forEach.call(chipRow.querySelectorAll('.quick-chip'), function(c){ c.classList.remove('active'); });
+    applyFilters();
+  });
+
+  function debounce(fn, wait){
+    var t;
+    return function(){
+      clearTimeout(t);
+      var args = arguments;
+      t = setTimeout(function(){ fn.apply(null, args); }, wait);
+    };
+  }
+
+  // ---------- MODAL ----------
+  var modalOverlay = document.getElementById('modalOverlay');
+  var modalCard = document.getElementById('modalCard');
+
+  function openModal(id){
+    var flat = FLATS.filter(function(f){ return f.id === id; })[0];
+    if(!flat) return;
+
+    var photos = flat.photos || [];
+    var videos = flat.videos || [];
+    var features = flat.features || [];
+
+    // Photo slideshow
+    var photoSlides = photos.map(function(src, i){
+      return '<img src="' + src + '" alt="' + flat.title + '" loading="lazy" class="modal-slide" style="display:' + (i===0?'block':'none') + ';width:100%;height:260px;object-fit:cover;">';
+    }).join('');
+    var photoNav = photos.length > 1
+      ? '<div style="position:absolute;bottom:10px;right:10px;display:flex;gap:6px;">'
+        + '<button onclick="slidePhoto(-1)" style="width:30px;height:30px;border-radius:50%;background:rgba(34,38,77,.8);color:#fff;border:none;cursor:pointer;font-size:1rem;">&#8249;</button>'
+        + '<button onclick="slidePhoto(1)" style="width:30px;height:30px;border-radius:50%;background:rgba(34,38,77,.8);color:#fff;border:none;cursor:pointer;font-size:1rem;">&#8250;</button>'
+        + '</div>'
+      : '';
+
+    // Videos
+    var videosHTML = videos.length
+      ? '<div style="margin-bottom:14px;">'
+        + '<div style="font-size:.8rem;font-weight:600;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px;">Videos</div>'
+        + videos.map(function(v){
+            var ytMatch = v.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&\s]+)/);
+            if(ytMatch){
+              return '<div style="position:relative;padding-bottom:56.25%;height:0;border-radius:10px;overflow:hidden;margin-bottom:10px;">'
+                + '<iframe src="https://www.youtube.com/embed/' + ytMatch[1] + '" style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;" allowfullscreen loading="lazy"></iframe>'
+                + '</div>';
+            }
+            return '<video controls style="width:100%;border-radius:10px;margin-bottom:10px;max-height:260px;" loading="lazy"><source src="' + v + '"></video>';
+          }).join('')
+        + '</div>'
+      : '';
+
+    // Features chips
+    var featuresHTML = features.length
+      ? '<div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px;">'
+        + features.map(function(feat){
+            return '<span style="font-size:.76rem;background:rgba(232,163,61,.13);color:var(--marigold-deep);border:1px solid rgba(232,163,61,.3);padding:4px 11px;border-radius:999px;font-weight:600;">&#10003; ' + feat + '</span>';
+          }).join('')
+        + '</div>'
+      : '';
+
+    modalCard.innerHTML = ''
+      + '<div class="modal-photos" style="position:relative;">'
+      +   '<button class="modal-close" id="modalCloseBtn" aria-label="Close">&#10005;</button>'
+      +   '<button class="modal-fav-btn' + (isFavorite(flat.id) ? ' is-fav' : '') + '" id="modalFavBtn" aria-label="Save flat">' + (isFavorite(flat.id) ? '&#9829;' : '&#9825;') + '</button>'
+      +   (photoSlides || '<div style="height:260px;background:var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink-faint);font-size:2rem;">&#127968;</div>')
+      +   photoNav
+      + '</div>'
+      + '<div class="modal-body">'
+      +   '<h2 style="font-size:1.3rem;">' + flat.title + '</h2>'
+      +   '<div class="flat-area" style="margin-top:6px;">&#128205; ' + flat.area + ' — ' + flat.distance
+      +     '<a class="modal-maps-link" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(flat.area + ' Kharar') + '" target="_blank" rel="noopener">Open in Maps</a>'
+      +   '</div>'
+      +   '<div class="flat-rent">' + rentLabel(flat.rent) + '<span>/month</span></div>'
+      +   '<div class="modal-detail-grid">'
+      +     '<div><div class="k">Type</div><div class="v">' + flat.type + '</div></div>'
+      +     '<div><div class="k">Furnishing</div><div class="v">' + flat.furnishing + '</div></div>'
+      +     '<div><div class="k">Preferred for</div><div class="v">' + flat.preferredFor + '</div></div>'
+      +     '<div><div class="k">Status</div><div class="v">' + (flat.available ? '&#129001; Available' : '&#128997; Taken') + '</div></div>'
+      +   '</div>'
+      +   (featuresHTML ? '<div style="font-size:.8rem;font-weight:600;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px;">Features</div>' + featuresHTML : '')
+      +   '<p style="font-size:0.92rem;color:var(--ink-soft);margin-bottom:14px;">' + flat.description + '</p>'
+      +   videosHTML
+      +   '<div class="modal-owner">'
+      +     '<div class="owner-avatar">' + flat.ownerName.charAt(0) + '</div>'
+      +     '<div>Listed via owner <strong>' + flat.ownerName + '</strong></div>'
+      +   '</div>'
+      +   '<a class="btn btn-whatsapp btn-block" href="' + buildWhatsAppLink(flat) + '" target="_blank" rel="noopener">&#128172; Chat on WhatsApp about this flat</a>'
+      +   '<div class="modal-share-row">'
+      +     '<button class="btn btn-ghost btn-sm btn-block" id="modalShareBtn">&#128279; Share this listing</button>'
+      +   '</div>'
+      + '</div>';
+
+    // Slideshow state
+    var currentSlide = 0;
+    window.slidePhoto = function(dir){
+      var slides = modalCard.querySelectorAll('.modal-slide');
+      if(!slides.length) return;
+      slides[currentSlide].style.display = 'none';
+      currentSlide = (currentSlide + dir + slides.length) % slides.length;
+      slides[currentSlide].style.display = 'block';
+    };
+
+    modalOverlay.classList.remove('hide');
+    document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+
+    var modalFavBtn = document.getElementById('modalFavBtn');
+    if(modalFavBtn){
+      modalFavBtn.addEventListener('click', function(){
+        toggleFavorite(flat.id);
+        var nowFav = isFavorite(flat.id);
+        modalFavBtn.classList.toggle('is-fav', nowFav);
+        modalFavBtn.innerHTML = nowFav ? '&#9829;' : '&#9825;';
+      });
+    }
+
+    var modalShareBtn = document.getElementById('modalShareBtn');
+    if(modalShareBtn){
+      modalShareBtn.addEventListener('click', function(){
+        var shareText = flat.title + ' — ' + rentLabel(flat.rent) + '/month, ' + flat.area + '. Found on Kharar Tikana.';
+        var shareUrl = window.location.href.split('#')[0] + '#flat-' + flat.id;
+        if(navigator.share){
+          navigator.share({ title: flat.title, text: shareText, url: shareUrl }).catch(function(){});
+        } else if(navigator.clipboard){
+          navigator.clipboard.writeText(shareText + ' ' + shareUrl).then(function(){
+            showToast('Listing link copied — paste it anywhere!');
+          }).catch(function(){
+            showToast('Could not copy link. Try sharing manually.');
+          });
+        } else {
+          showToast('Sharing is not supported on this browser.');
+        }
+      });
+    }
+
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(){
+    modalOverlay.classList.add('hide');
+    document.body.style.overflow = '';
+  }
+
+  modalOverlay.addEventListener('click', function(e){
+    if(e.target === modalOverlay) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeModal();
+  });
+
+  // ---------- GATE FORM (lead capture) ----------
+  var gateForm = document.getElementById('gateForm');
+  var gateName = document.getElementById('gateName');
+  var gatePhone = document.getElementById('gatePhone');
+  var gateEmail = document.getElementById('gateEmail');
+
+  function setError(fieldId, isError){
+    var field = document.getElementById(fieldId);
+    field.classList.toggle('has-error', isError);
+  }
+
+  function isValidPhone(v){ return /^[6-9]\d{9}$/.test(v.trim()); }
+  function isValidEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i.test(v.trim()); }
+
+  gateForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var nameOk = gateName.value.trim().length >= 2;
+    var phoneOk = isValidPhone(gatePhone.value);
+    var emailOk = isValidEmail(gateEmail.value);
+
+    setError('gateNameField', !nameOk);
+    setError('gatePhoneField', !phoneOk);
+    setError('gateEmailField', !emailOk);
+
+    if(!(nameOk && phoneOk && emailOk)) return;
+
+    var visitor = {
+      name: gateName.value.trim(),
+      phone: gatePhone.value.trim(),
+      email: gateEmail.value.trim(),
+      visitedAt: new Date().toISOString()
+    };
+    saveVisitor(visitor);
+
+    gateOverlay.classList.add('hide');
+    mainContent.removeAttribute('aria-hidden');
+    showToast('Welcome, ' + visitor.name.split(' ')[0] + ' — browse away!');
+  });
+
+  // Stores visitor leads in this browser's localStorage as a simple log.
+  // (For real lead capture across all visitors, connect this form to a
+  // Google Form / Sheet or a backend endpoint — see note in code comments below.)
+  function saveVisitor(visitor){
+    try{
+      var existing = JSON.parse(localStorage.getItem('kt_visitors') || '[]');
+      existing.push(visitor);
+      localStorage.setItem('kt_visitors', JSON.stringify(existing));
+      sessionStorage.setItem('kt_unlocked', '1');
+    }catch(e){ console.warn('Could not save visitor locally', e); }
+  }
+
+  function alreadyUnlocked(){
+    try{ return sessionStorage.getItem('kt_unlocked') === '1'; }
+    catch(e){ return false; }
+  }
+
+  // ---------- CONTACT FORM ----------
+  var contactForm = document.getElementById('contactForm');
+  var contactSuccess = document.getElementById('contactSuccess');
+
+  contactForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('contactName');
+    var phone = document.getElementById('contactPhone');
+    var msg = document.getElementById('contactMsg');
+
+    var nameOk = name.value.trim().length >= 2;
+    var phoneOk = isValidPhone(phone.value);
+    var msgOk = msg.value.trim().length >= 5;
+
+    setError('cName', !nameOk);
+    setError('cPhone', !phoneOk);
+    setError('cMsg', !msgOk);
+
+    if(!(nameOk && phoneOk && msgOk)) return;
+
+    try{
+      var existing = JSON.parse(localStorage.getItem('kt_inquiries') || '[]');
+      existing.push({
+        name: name.value.trim(),
+        phone: phone.value.trim(),
+        message: msg.value.trim(),
+        sentAt: new Date().toISOString()
+      });
+      localStorage.setItem('kt_inquiries', JSON.stringify(existing));
+    }catch(err){ console.warn('Could not save inquiry locally', err); }
+
+    contactSuccess.style.display = 'block';
+    contactForm.reset();
+    setTimeout(function(){ contactSuccess.style.display = 'none'; }, 5000);
+  });
+
+  // ---------- INIT ----------
+  function init(){
+    loadFlats().then(function(data){
+      FLATS = data || [];
+      statCount.textContent = FLATS.filter(function(f){ return f.available; }).length;
+      populateFilterOptions();
+      updateFavCount();
+      applyFilters();
+    });
+
+    if(alreadyUnlocked()){
+      gateOverlay.classList.add('hide');
+      mainContent.removeAttribute('aria-hidden');
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
