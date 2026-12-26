@@ -1,7 +1,26 @@
-# Kharar Tikana — Flat Finder Website
+# Kharar Tikana — Flat Finder
 
-A simple website to help students find flats/PGs near Kharar colleges.
-You're the only one who can add listings — students just browse, filter, and message owners on WhatsApp.
+A responsive static website for finding flats and PGs near colleges in Kharar, Punjab.
+Students can search listings, filter by preference and price, save favourites, open locations in Google Maps,
+and contact the site owner or listing owner through WhatsApp.
+
+## Features
+
+- Search by area, title, or description
+- Filter by room type, preference, furnishing, and availability
+- Quick filters for popular colleges and budget ranges
+- Sort by newest or rent
+- Browser-based favourites
+- Google Maps and WhatsApp links
+- Responsive public listing page
+- Password-protected local admin panel
+
+## Demo data
+
+The repository includes demo listings for design and testing. Replace all listing names, addresses,
+photos, numbers, and availability values with real information before treating the site as live.
+
+The public WhatsApp contact number is configured as `919024134185`.
 
 ## Files in this folder
 
@@ -79,15 +98,12 @@ someone visits.
 
 ## Where visitor sign-ins and contact form messages go
 
-Right now, both the sign-in form and the contact form save their data **inside the visitor's own browser**
-(a feature called `localStorage`). This means:
-- It works immediately, with no setup.
-- But you, the site owner, can't see this data centrally — it only exists on each visitor's device.
+Both sign-in and contact-form submissions are currently stored in the visitor's browser using `localStorage`.
+This supports local demonstrations, but it does not provide central lead collection. A Google Form or backend
+is required before the site is used for real visitors.
 
-**This is the one piece I'd recommend upgrading before you rely on it for real leads.** The simplest
-fix that still needs no coding: connect both forms to a **Google Form** (which feeds into a Google Sheet
-you can check anytime). I can wire that up for you — just say so and share your Google account email,
-or tell me to create the Google Form structure and you can connect it yourself in Google Forms' UI.
+When a Google Form endpoint is available, submit visitor and inquiry fields to it before the local fallback.
+The current source intentionally contains no guessed form IDs or credentials.
 
 ## How to put this online (so students can actually visit it)
 
@@ -100,9 +116,9 @@ You need free web hosting since this is a static website (no server required). E
 All three are free for this kind of simple site. I'd recommend Netlify as the simplest for a non-coder —
 just sign up, then drag the `kharar-flats` folder onto their dashboard.
 
-## Before going live, update these placeholder details
+## Before going live
 
-- Your own WhatsApp number is currently set as `919876500000` in the "Contact me directly" button —
-  search for that number in `index.html` and replace it with your real WhatsApp number.
-- The sample flats (Ramesh Sharma, Sunita Devi, etc.) are placeholder examples — replace them in
-  `flats-data.json` with your real listings before sharing the link.
+- Replace demo listing names, addresses, prices, photos, and owner details in `flats-data.json`.
+- Verify the WhatsApp contact number `919024134185` before sharing the site.
+- Change or remove the sample admin credential in `admin.html`; do not use it for sensitive data.
+- Connect centralized lead capture through a Google Form or backend.
